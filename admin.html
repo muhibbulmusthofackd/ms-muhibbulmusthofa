@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Admin - MS Muhibbul Musthofa</title>
     <!-- Google Fonts & Font Awesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -17,14 +17,14 @@
             --bg-light: #f8fafc;
             --text-dark: #0f172a;
             --text-muted: #475569;
-            --radius: 16px;
+            --radius: 18px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
@@ -50,24 +50,24 @@
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: 600;
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-weight: 700;
             font-size: 13px;
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
         .btn-secondary {
             background: white;
             color: var(--primary-dark);
             border: 1px solid var(--mint-border);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-weight: 700;
             font-size: 13px;
             cursor: pointer;
             text-decoration: none;
@@ -80,27 +80,27 @@
             background: white;
             border-radius: var(--radius);
             border: 1px solid var(--mint-border);
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.05);
+            padding: 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.04);
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 6px;
         }
 
         .form-control {
             width: 100%;
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
+            padding: 11px 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
             font-size: 13px;
             outline: none;
             background: #f8fafc;
@@ -114,18 +114,18 @@
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 14px;
         }
 
         .pin-box {
             background: white;
             border-radius: var(--radius);
-            padding: 30px;
-            max-width: 360px;
+            padding: 35px 25px;
+            max-width: 380px;
             margin: 60px auto;
             text-align: center;
             border: 1px solid var(--mint-border);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.06);
         }
 
         .pin-input {
@@ -135,23 +135,25 @@
             text-align: center;
             padding: 10px;
             border: 2px solid var(--mint-border);
-            border-radius: 12px;
-            margin: 15px 0;
+            border-radius: 14px;
+            margin: 18px 0;
             outline: none;
         }
 
         .item-list {
-            margin-top: 15px;
+            margin-top: 18px;
+            border-top: 1px dashed var(--mint-border);
+            padding-top: 12px;
         }
 
         .item-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 12px;
+            padding: 10px 14px;
             background: var(--mint-bg);
             border: 1px solid var(--mint-border);
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 8px;
             font-size: 13px;
         }
@@ -160,10 +162,21 @@
             background: #ef4444;
             color: white;
             border: none;
-            padding: 4px 10px;
-            border-radius: 6px;
+            padding: 6px 14px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 11px;
+            font-weight: 700;
+        }
+
+        .logo-preview-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid var(--mint-border);
+            object-fit: cover;
+            margin-top: 8px;
+            display: block;
         }
 
         @media (max-width: 600px) {
@@ -177,9 +190,9 @@
 
     <!-- PIN Screen -->
     <div id="login-box" class="pin-box">
-        <i class="fa-solid fa-shield-halved" style="font-size: 40px; color: var(--primary);"></i>
-        <h3 style="font-size: 18px; margin-top: 10px;">Akses Admin HP</h3>
-        <p style="font-size: 12px; color: var(--text-muted);">Masukkan PIN Keamanan (Default: 1234)</p>
+        <i class="fa-solid fa-shield-halved" style="font-size: 44px; color: var(--primary);"></i>
+        <h3 style="font-size: 18px; margin-top: 12px;">Akses Admin HP</h3>
+        <p style="font-size: 12px; color: var(--text-muted);">Masukkan PIN Keamanan Admin</p>
         <input type="password" id="pinInput" class="pin-input" maxlength="6" placeholder="****">
         <div style="display: flex; gap: 8px;">
             <a href="index.html" class="btn-secondary" style="flex: 1; justify-content: center;">Ke Website</a>
@@ -194,10 +207,45 @@
             <a href="index.html" class="btn-secondary"><i class="fa-solid fa-globe"></i> Ke Website Utama</a>
         </div>
 
-        <!-- 1. Upload Media -->
+        <!-- 1. Ganti Foto Profil / Logo Website -->
         <div class="admin-card">
             <h3 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;">
-                <i class="fa-solid fa-cloud-arrow-up"></i> Upload Media (Galeri HP)
+                <i class="fa-solid fa-circle-user"></i> Ganti Foto Profil / Logo Majlis
+            </h3>
+            <div class="form-group">
+                <label>Pilih Tipe Input Logo</label>
+                <select id="logo-type" class="form-control" onchange="toggleLogoInput()">
+                    <option value="file">📷 Upload Foto dari Galeri HP</option>
+                    <option value="url">🌐 Gunakan Link Gambar (URL)</option>
+                </select>
+            </div>
+            <div class="form-group" id="logo-file-box">
+                <label>Pilih File Logo dari Galeri HP</label>
+                <input type="file" id="logo-file-input" class="form-control" accept="image/*">
+            </div>
+            <div class="form-group" id="logo-url-box" style="display: none;">
+                <label>URL / Link Gambar Logo</label>
+                <input type="text" id="logo-url-input" class="form-control" placeholder="https://...">
+            </div>
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 12px; font-weight: 600;">Pratinjau Logo Saat Ini:</label>
+                <img id="logo-preview" class="logo-preview-box" src="" alt="Logo Majlis" style="display: none;">
+                <p id="no-logo-text" style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Menggunakan Ikon Masjid Bawaan</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn-primary" style="flex: 1; justify-content: center;" onclick="saveLogo()">
+                    <i class="fa-solid fa-upload"></i> Simpan Logo
+                </button>
+                <button class="btn-secondary" style="color: #ef4444;" onclick="resetLogo()">
+                    <i class="fa-solid fa-rotate-left"></i> Reset ke Ikon
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. Kelola & Upload Media (Galeri HP) -->
+        <div class="admin-card">
+            <h3 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Kelola & Upload Media Kegiatan (Galeri HP)
             </h3>
             
             <div class="form-group">
@@ -232,16 +280,16 @@
             </div>
 
             <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="saveMediaFromHP()">
-                <i class="fa-solid fa-plus-circle"></i> Tambahkan ke Galeri
+                <i class="fa-solid fa-plus-circle"></i> Tambahkan ke Galeri Website
             </button>
 
             <div class="item-list" id="admin-gallery-list"></div>
         </div>
 
-        <!-- 2. Tambah Jadwal -->
+        <!-- 3. Kelola & Update Jadwal Sholawat -->
         <div class="admin-card">
             <h3 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;">
-                <i class="fa-solid fa-calendar-plus"></i> Tambah Jadwal Sholawat
+                <i class="fa-solid fa-calendar-plus"></i> Kelola & Update Jadwal Sholawat
             </h3>
             <div class="form-group">
                 <label>Nama Acara / Rutinan</label>
@@ -262,16 +310,16 @@
                 <input type="text" id="adm-jadwal-location" class="form-control" placeholder="Masjid Jami'">
             </div>
             <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="addJadwal()">
-                <i class="fa-solid fa-save"></i> Simpan Jadwal
+                <i class="fa-solid fa-save"></i> Simpan Jadwal Baru
             </button>
 
             <div class="item-list" id="admin-jadwal-list"></div>
         </div>
 
-        <!-- 3. Edit Text Website -->
+        <!-- 4. Edit Text, Alamat, Email, Media Sosial & WA -->
         <div class="admin-card">
             <h3 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;">
-                <i class="fa-solid fa-pen-to-square"></i> Edit Kata-kata & WhatsApp
+                <i class="fa-solid fa-pen-to-square"></i> Edit Informasi & Link Sosmed
             </h3>
             <div class="form-group">
                 <label>Judul Utama (Hero Title)</label>
@@ -285,20 +333,73 @@
                 <label>Kata Mutiara / Quote</label>
                 <textarea id="adm-quote" class="form-control" rows="2"></textarea>
             </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nomor WhatsApp (Format: 628xxx)</label>
+                    <input type="text" id="adm-wa" class="form-control" placeholder="628123456789">
+                </div>
+                <div class="form-group">
+                    <label>Email Resmi Majlis</label>
+                    <input type="email" id="adm-email" class="form-control" placeholder="ms.muhibbulmusthofa@gmail.com">
+                </div>
+            </div>
             <div class="form-group">
-                <label>Nomor WhatsApp Pengurus (Format: 628xxx)</label>
-                <input type="text" id="adm-wa" class="form-control" placeholder="628123456789">
+                <label>Link Instagram (URL)</label>
+                <input type="text" id="adm-ig" class="form-control" placeholder="https://instagram.com/username">
+            </div>
+            <div class="form-group">
+                <label>Link TikTok (URL)</label>
+                <input type="text" id="adm-tiktok" class="form-control" placeholder="https://tiktok.com/@username">
+            </div>
+            <div class="form-group">
+                <label>Link YouTube (URL)</label>
+                <input type="text" id="adm-yt" class="form-control" placeholder="https://youtube.com/@channel">
+            </div>
+            <div class="form-group">
+                <label>Alamat / Markaz Majlis</label>
+                <input type="text" id="adm-alamat" class="form-control" placeholder="Alamat Markaz Utama">
             </div>
             <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="saveTextContent()">
-                <i class="fa-solid fa-check"></i> Perbarui Teks Website
+                <i class="fa-solid fa-check"></i> Perbarui Informasi & Sosmed
             </button>
         </div>
+
+        <!-- 5. Ganti Password / PIN Admin -->
+        <div class="admin-card" style="border-color: #cbd5e1;">
+            <h3 style="font-size: 15px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;">
+                <i class="fa-solid fa-key"></i> Ganti Password / PIN Admin
+            </h3>
+            <div class="form-group">
+                <label>PIN Lama Saat Ini</label>
+                <input type="password" id="old-pin" class="form-control" placeholder="Masukkan PIN lama">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>PIN Baru</label>
+                    <input type="password" id="new-pin" class="form-control" placeholder="PIN Baru (angka)">
+                </div>
+                <div class="form-group">
+                    <label>Konfirmasi PIN Baru</label>
+                    <input type="password" id="confirm-pin" class="form-control" placeholder="Ulangi PIN Baru">
+                </div>
+            </div>
+            <button class="btn-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #3b82f6, #1d4ed8);" onclick="changeAdminPin()">
+                <i class="fa-solid fa-lock-open"></i> Simpan PIN Baru
+            </button>
+        </div>
+
     </div>
 
     <script>
-        const DEFAULT_PIN = "1234";
         let appData = {
+            adminPin: "1234",
+            profileLogo: "",
             waNumber: "628123456789",
+            email: "ms.muhibbulmusthofa@gmail.com",
+            alamat: "Markaz Utama MS Muhibbul Musthofa, Indonesia",
+            instagram: "https://instagram.com",
+            tiktok: "https://tiktok.com",
+            youtube: "https://youtube.com",
             heroTitle: "HADROH MS MUHIBBUL MUSTHOFA",
             heroSubtitle: "Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.",
             quote: "Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan.",
@@ -311,8 +412,14 @@
         };
 
         function verifyPin() {
-            const pin = document.getElementById('pinInput').value;
-            if(pin === DEFAULT_PIN) {
+            const saved = localStorage.getItem('ms_muhibbul_data');
+            if(saved) {
+                const parsed = JSON.parse(saved);
+                if(parsed.adminPin) appData.adminPin = parsed.adminPin;
+            }
+
+            const inputPin = document.getElementById('pinInput').value;
+            if(inputPin === appData.adminPin) {
                 document.getElementById('login-box').style.display = 'none';
                 document.getElementById('admin-panel').style.display = 'block';
                 loadData();
@@ -329,6 +436,22 @@
             document.getElementById('adm-hero-subtitle').value = appData.heroSubtitle;
             document.getElementById('adm-quote').value = appData.quote;
             document.getElementById('adm-wa').value = appData.waNumber;
+            document.getElementById('adm-email').value = appData.email || "ms.muhibbulmusthofa@gmail.com";
+            document.getElementById('adm-alamat').value = appData.alamat || "Markaz Utama MS Muhibbul Musthofa, Indonesia";
+            document.getElementById('adm-ig').value = appData.instagram || "https://instagram.com";
+            document.getElementById('adm-tiktok').value = appData.tiktok || "https://tiktok.com";
+            document.getElementById('adm-yt').value = appData.youtube || "https://youtube.com";
+
+            const prevImg = document.getElementById('logo-preview');
+            const noLogoText = document.getElementById('no-logo-text');
+            if(appData.profileLogo) {
+                prevImg.src = appData.profileLogo;
+                prevImg.style.display = 'block';
+                noLogoText.style.display = 'none';
+            } else {
+                prevImg.style.display = 'none';
+                noLogoText.style.display = 'block';
+            }
 
             renderLists();
         }
@@ -338,24 +461,71 @@
             renderLists();
         }
 
+        function toggleLogoInput() {
+            const type = document.getElementById('logo-type').value;
+            document.getElementById('logo-file-box').style.display = type === 'file' ? 'block' : 'none';
+            document.getElementById('logo-url-box').style.display = type === 'url' ? 'block' : 'none';
+        }
+
+        function saveLogo() {
+            const type = document.getElementById('logo-type').value;
+            if(type === 'file') {
+                const fileInput = document.getElementById('logo-file-input');
+                const file = fileInput.files[0];
+                if(!file) return alert('Pilih foto logo dari HP terlebih dahulu!');
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appData.profileLogo = e.target.result;
+                    saveData();
+                    loadData();
+                    alert('Foto Profil / Logo berhasil disimpan!');
+                    fileInput.value = '';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                const url = document.getElementById('logo-url-input').value;
+                if(!url) return alert('Masukkan URL logo!');
+                appData.profileLogo = url;
+                saveData();
+                loadData();
+                alert('Logo berhasil disimpan!');
+                document.getElementById('logo-url-input').value = '';
+            }
+        }
+
+        function resetLogo() {
+            if(confirm('Kembalikan logo ke ikon masjid bawaan?')) {
+                appData.profileLogo = "";
+                saveData();
+                loadData();
+            }
+        }
+
         function renderLists() {
             const gList = document.getElementById('admin-gallery-list');
-            gList.innerHTML = '<h4 style="margin: 10px 0 5px 0; font-size:12px;">Daftar Galeri:</h4>';
+            gList.innerHTML = '<h4 style="margin: 10px 0 5px 0; font-size:12px; color:var(--text-muted);">Daftar Foto & Video Aktif:</h4>';
+            if(appData.galeri.length === 0) {
+                gList.innerHTML += '<p style="font-size:12px; color:#94a3b8;">Belum ada foto/video.</p>';
+            }
             appData.galeri.forEach(item => {
                 gList.innerHTML += `
                     <div class="item-row">
-                        <span>${item.caption} (${item.type})</span>
-                        <button class="btn-del" onclick="deleteMedia(${item.id})">Hapus</button>
+                        <span><strong>${item.caption}</strong> (${item.type})</span>
+                        <button class="btn-del" onclick="deleteMedia(${item.id})"><i class="fa-solid fa-trash"></i> Hapus</button>
                     </div>`;
             });
 
             const jList = document.getElementById('admin-jadwal-list');
-            jList.innerHTML = '<h4 style="margin: 10px 0 5px 0; font-size:12px;">Daftar Jadwal:</h4>';
+            jList.innerHTML = '<h4 style="margin: 10px 0 5px 0; font-size:12px; color:var(--text-muted);">Daftar Agenda & Jadwal Aktif:</h4>';
+            if(appData.jadwal.length === 0) {
+                jList.innerHTML += '<p style="font-size:12px; color:#94a3b8;">Belum ada jadwal acara.</p>';
+            }
             appData.jadwal.forEach(item => {
                 jList.innerHTML += `
                     <div class="item-row">
-                        <span>${item.title} - ${item.date}</span>
-                        <button class="btn-del" onclick="deleteJadwal(${item.id})">Hapus</button>
+                        <span><strong>${item.title}</strong> - ${item.date} (${item.location})</span>
+                        <button class="btn-del" onclick="deleteJadwal(${item.id})"><i class="fa-solid fa-trash"></i> Hapus Acara</button>
                     </div>`;
             });
         }
@@ -381,7 +551,7 @@
             if(type === 'photo-file' || type === 'video-file') {
                 const fileInput = document.getElementById('media-file-input');
                 const file = fileInput.files[0];
-                if(!file) return alert('Pilih file dari HP Anda!');
+                if(!file) return alert('Pilih file dari HP Anda terlebih dahulu!');
 
                 const reader = new FileReader();
                 reader.onload = function(e) {
@@ -443,23 +613,53 @@
             appData.heroSubtitle = document.getElementById('adm-hero-subtitle').value;
             appData.quote = document.getElementById('adm-quote').value;
             appData.waNumber = document.getElementById('adm-wa').value;
+            appData.email = document.getElementById('adm-email').value;
+            appData.alamat = document.getElementById('adm-alamat').value;
+            appData.instagram = document.getElementById('adm-ig').value;
+            appData.tiktok = document.getElementById('adm-tiktok').value;
+            appData.youtube = document.getElementById('adm-yt').value;
             saveData();
-            alert('Teks website diperbarui!');
+            alert('Informasi website & Sosmed berhasil diperbarui!');
         }
 
         function deleteMedia(id) {
-            if(confirm('Hapus media ini?')) {
+            if(confirm('Hapus media ini dari galeri?')) {
                 appData.galeri = appData.galeri.filter(item => item.id !== id);
                 saveData();
             }
         }
 
         function deleteJadwal(id) {
-            if(confirm('Hapus jadwal ini?')) {
+            if(confirm('Hapus jadwal acara meks ini?')) {
                 appData.jadwal = appData.jadwal.filter(item => item.id !== id);
                 saveData();
             }
         }
+
+        function changeAdminPin() {
+            const oldPin = document.getElementById('old-pin').value;
+            const newPin = document.getElementById('new-pin').value;
+            const confirmPin = document.getElementById('confirm-pin').value;
+
+            const currentPin = appData.adminPin || "1234";
+
+            if(oldPin !== currentPin) {
+                return alert('PIN Lama salah!');
+            }
+            if(!newPin || newPin.length < 4) {
+                return alert('PIN Baru minimal 4 karakter/angka!');
+            }
+            if(newPin !== confirmPin) {
+                return alert('Konfirmasi PIN Baru tidak cocok!');
+            }
+
+            appData.adminPin = newPin;
+            saveData();
+            alert('PIN Admin berhasil diubah! Gunakan PIN baru ini untuk masuk berikutnya.');
+            document.getElementById('old-pin').value = '';
+            document.getElementById('new-pin').value = '';
+            document.getElementById('confirm-pin').value = '';
+        }
     </script>
 </body>
-</html>
+    </html>
