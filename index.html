@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS Muhibbul Musthofa - Majlis Sholawat</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --primary-light: #10b981;
+            --mint-bg: #ecfdf5;
+            --mint-border: #a7f3d0;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --shadow-sm: 0 2px 4px rgba(5, 150, 105, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(5, 150, 105, 0.1), 0 8px 10px -6px rgba(5, 150, 105, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--mint-border);
+            z-index: 1000;
+            padding: 12px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .logo-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        nav.desktop-nav {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+        }
+
+        .nav-btn.active {
+            box-shadow: inset 0 0 0 1px var(--mint-border);
+        }
+
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--mint-border);
+            padding: 8px 12px;
+            z-index: 1000;
+            justify-content: space-around;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 20%;
+            text-decoration: none;
+        }
+
+        .bottom-nav-item i {
+            font-size: 18px;
+            transition: transform 0.2s ease;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .bottom-nav-item.active i {
+            transform: translateY(-2px);
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            border: 1px solid var(--mint-border);
+            border-radius: var(--radius);
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-arabic {
+            font-size: 32px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-dark);
+            border: 1px solid var(--mint-border);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--mint-bg);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--mint-border);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid var(--mint-border);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .card-info {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .media-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .media-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .media-preview {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #e2e8f0;
+            display: block;
+        }
+
+        .media-video-container {
+            width: 100%;
+            height: 180px;
+            background: #000;
+        }
+
+        .media-video-container video, 
+        .media-video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .media-body {
+            padding: 12px 15px;
+        }
+
+        .media-caption {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .media-date {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            nav.desktop-nav {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: flex;
+            }
+
+            .hero-card {
+                padding: 25px 15px;
+            }
+
+            .hero-title {
+                font-size: 22px;
+            }
+
+            .hero-arabic {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-box">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 id="brand-title">MS MUHIBBUL MUSTHOFA</h1>
+                    <p id="brand-subtitle">Majlis Sholawat & Hadroh</p>
+                </div>
+            </div>
+            
+            <nav class="desktop-nav">
+                <button class="nav-btn active" onclick="switchTab('beranda')"><i class="fa-solid fa-house"></i> Beranda</button>
+                <button class="nav-btn" onclick="switchTab('jadwal')"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
+                <button class="nav-btn" onclick="switchTab('galeri')"><i class="fa-solid fa-images"></i> Galeri Hadroh</button>
+                <button class="nav-btn" onclick="switchTab('kontak')"><i class="fa-solid fa-phone"></i> Undangan</button>
+                <a href="admin.html" class="nav-btn"><i class="fa-solid fa-user-gear"></i> Admin HP</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <!-- TAB BERANDA -->
+        <div id="tab-beranda" class="tab-content active">
+            <div class="hero-card reveal">
+                <div class="hero-arabic">المُحِبُّ الْمُصْطَفَى</div>
+                <div class="hero-title" id="display-hero-title">HADROH MS MUHIBBUL MUSTHOFA</div>
+                <p class="hero-subtitle" id="display-hero-subtitle">Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary" onclick="switchTab('jadwal')"><i class="fa-regular fa-calendar-check"></i> Lihat Jadwal Sholawat</button>
+                    <button class="btn-secondary" onclick="switchTab('kontak')"><i class="fa-brands fa-whatsapp"></i> Undang Hadroh / Majlis</button>
+                </div>
+            </div>
+
+            <div class="card reveal" style="background: linear-gradient(135deg, var(--mint-bg), #fff); border-color: var(--mint-border); text-align: center; margin-bottom: 25px;">
+                <i class="fa-solid fa-quote-left" style="font-size: 24px; color: var(--primary); margin-bottom: 10px;"></i>
+                <p style="font-style: italic; font-size: 14px; color: var(--text-dark);" id="display-quote">"Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan."</p>
+                <small style="color: var(--primary-dark); font-weight: 700; display: block; margin-top: 8px;">- Pengasuh MS Muhibbul Musthofa</small>
+            </div>
+
+            <div class="section-header reveal">
+                <div class="section-title"><i class="fa-solid fa-star"></i> Agenda Sholawat Terdekat</div>
+                <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="switchTab('jadwal')">Lihat Semua</button>
+            </div>
+            <div id="home-agenda-list" class="grid-cards reveal"></div>
+        </div>
+
+        <!-- TAB JADWAL -->
+        <div id="tab-jadwal" class="tab-content">
+            <div class="section-header">
+                <div class="section-title"><i class="fa-solid fa-calendar-days"></i> Jadwal & Safari Sholawat</div>
+            </div>
+            <div id="agenda-full-list" class="grid-cards"></div>
+        </div>
+
+        <!-- TAB GALERI HADROH -->
+        <div id="tab-galeri" class="tab-content">
+            <div class="section-header">
+                <div class="section-title"><i class="fa-solid fa-photo-film"></i> Galeri Kegiatan Hadroh</div>
+            </div>
+            <div id="gallery-list" class="gallery-grid"></div>
+        </div>
+
+        <!-- TAB KONTAK / UNDANGAN -->
+        <div id="tab-kontak" class="tab-content">
+            <div class="hero-card">
+                <i class="fa-solid fa-envelope-open-text" style="font-size: 40px; color: var(--primary); margin-bottom: 12px;"></i>
+                <h2 style="font-size: 20px; color: var(--primary-dark); margin-bottom: 8px;">Undang Hadroh MS Muhibbul Musthofa</h2>
+                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Untuk Acara Walimatul Ursy, Sunatan, Maulid Nabi, Isra Mi'raj, maupun Rutinan Majlis.</p>
+                
+                <div style="max-width: 400px; margin: 0 auto; text-align: left;">
+                    <div class="form-group">
+                        <label>Nama Sa'adah / Sohibul Hajat</label>
+                        <input type="text" id="undangan-nama" class="form-control" placeholder="Nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <label>Jenis Acara</label>
+                        <input type="text" id="undangan-acara" class="form-control" placeholder="Contoh: Walimatul Ursy / Rutinan">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal & Waktu Acara</label>
+                        <input type="text" id="undangan-tgl" class="form-control" placeholder="Hari, Tanggal & Jam Acara">
+                    </div>
+                    <div class="form-group">
+                        <label>Lokasi Acara</label>
+                        <textarea id="undangan-lokasi" class="form-control" rows="2" placeholder="Alamat Lengkap Acara"></textarea>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="kirimPesanWA()">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Kirim Format Undangan via WA
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Nav Mobile -->
+    <div class="bottom-nav">
+        <button class="bottom-nav-item active" onclick="switchTab('beranda')" id="bnav-beranda">
+            <i class="fa-solid fa-house"></i> Beranda
+        </button>
+        <button class="bottom-nav-item" onclick="switchTab('jadwal')" id="bnav-jadwal">
+            <i class="fa-solid fa-calendar-days"></i> Jadwal
+        </button>
+        <button class="bottom-nav-item" onclick="switchTab('galeri')" id="bnav-galeri">
+            <i class="fa-solid fa-images"></i> Galeri
+        </button>
+        <button class="bottom-nav-item" onclick="switchTab('kontak')" id="bnav-kontak">
+            <i class="fa-solid fa-phone"></i> Undangan
+        </button>
+        <a href="admin.html" class="bottom-nav-item" id="bnav-admin">
+            <i class="fa-solid fa-user-gear"></i> Admin
+        </a>
+    </div>
+
+    <script>
+        let appData = {
+            waNumber: "628123456789",
+            heroTitle: "HADROH MS MUHIBBUL MUSTHOFA",
+            heroSubtitle: "Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.",
+            quote: "Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan.",
+            jadwal: [
+                { id: 1, title: "Rutinan Malam Minggu Kliwon", date: "Sabtu Malam, 20 Juni 2026", time: "19.30 WIB", location: "Markaz MS Muhibbul Musthofa" },
+                { id: 2, title: "Safari Sholawat Akbar & Maulid Nabi", date: "Jumat, 26 Juni 2026", time: "20.00 WIB", location: "Masjid Jami' Baitul Muttaqin" }
+            ],
+            galeri: [
+                {
+                    id: 1,
+                    type: "image",
+                    src: "https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=600&q=80",
+                    caption: "Penampilan Hadroh MS Muhibbul Musthofa",
+                    date: "2026-05-10"
+                }
+            ]
+        };
+
+        function loadStorage() {
+            const saved = localStorage.getItem('ms_muhibbul_data');
+            if(saved) {
+                appData = JSON.parse(saved);
+            }
+            renderApp();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
+
+            const targetTab = document.getElementById('tab-' + tabId);
+            if(targetTab) targetTab.classList.add('active');
+
+            const desktopNavBtns = document.querySelectorAll('.desktop-nav .nav-btn');
+            desktopNavBtns.forEach(btn => {
+                if(btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
+            });
+
+            const bnavItem = document.getElementById('bnav-' + tabId);
+            if(bnavItem) bnavItem.classList.add('active');
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            triggerScrollAnimations();
+        }
+
+        function renderApp() {
+            document.getElementById('display-hero-title').innerText = appData.heroTitle;
+            document.getElementById('display-hero-subtitle').innerText = appData.heroSubtitle;
+            document.getElementById('display-quote').innerText = `"${appData.quote}"`;
+
+            const homeJadwalBox = document.getElementById('home-agenda-list');
+            const fullJadwalBox = document.getElementById('agenda-full-list');
+            homeJadwalBox.innerHTML = '';
+            fullJadwalBox.innerHTML = '';
+
+            appData.jadwal.forEach((item, index) => {
+                const cardHtml = `
+                    <div class="card">
+                        <span class="badge"><i class="fa-solid fa-bullhorn"></i> Agenda Majlis</span>
+                        <div class="card-title">${item.title}</div>
+                        <div class="card-info"><i class="fa-regular fa-calendar" style="color:var(--primary);"></i> ${item.date}</div>
+                        <div class="card-info"><i class="fa-regular fa-clock" style="color:var(--primary);"></i> ${item.time}</div>
+                        <div class="card-info"><i class="fa-solid fa-location-dot" style="color:var(--primary);"></i> ${item.location}</div>
+                    </div>
+                `;
+                if(index < 2) homeJadwalBox.innerHTML += cardHtml;
+                fullJadwalBox.innerHTML += cardHtml;
+            });
+
+            const galleryBox = document.getElementById('gallery-list');
+            galleryBox.innerHTML = '';
+
+            appData.galeri.forEach((item) => {
+                let mediaElement = '';
+
+                if(item.type === 'image') {
+                    mediaElement = `<img src="${item.src}" class="media-preview" alt="Foto Hadroh">`;
+                } else if(item.type === 'video-file') {
+                    mediaElement = `
+                        <div class="media-video-container">
+                            <video controls class="media-preview">
+                                <source src="${item.src}">
+                                Browser Anda tidak mendukung pemutar video.
+                            </video>
+                        </div>`;
+                } else if(item.type === 'video-embed') {
+                    mediaElement = `
+                        <div class="media-video-container">
+                            <iframe src="${item.src}" allowfullscreen></iframe>
+                        </div>`;
+                }
+
+                galleryBox.innerHTML += `
+                    <div class="media-card">
+                        ${mediaElement}
+                        <div class="media-body">
+                            <div class="media-caption">${item.caption || 'Kegiatan Hadroh'}</div>
+                            <div class="media-date"><i class="fa-regular fa-calendar-check"></i> ${item.date || '-'}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function kirimPesanWA() {
+            const nama = document.getElementById('undangan-nama').value;
+            const acara = document.getElementById('undangan-acara').value;
+            const tgl = document.getElementById('undangan-tgl').value;
+            const lokasi = document.getElementById('undangan-lokasi').value;
+
+            if(!nama || !acara) {
+                alert('Silakan lengkapi nama dan jenis acara terlebih dahulu.');
+                return;
+            }
+
+            const text = `Assalamu'alaikum Pengurus Hadroh MS Muhibbul Musthofa,%0A%0APerkenalkan saya *${nama}* bermaksud mengundang Majlis/Hadroh untuk acara:%0A- *Acara*: ${acara}%0A- *Waktu*: ${tgl}%0A- *Lokasi*: ${lokasi}%0A%0AMohon informasi ketersediaan jadwal. Terima kasih.`;
+            window.open(`https://wa.me/${appData.waNumber}?text=${text}`, '_blank');
+        }
+
+        function triggerScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 50;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', triggerScrollAnimations);
+
+        window.onload = function() {
+            loadStorage();
+            triggerScrollAnimations();
+        };
+    </script>
+</body>
+</html>
