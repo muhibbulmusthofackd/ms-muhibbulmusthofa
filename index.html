@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MS Muhibbul Musthofa - Majlis Sholawat & Hadroh</title>
+    <title>MS Muhibbul Musthofa - Majelis Sholawat & Hadroh</title>
     <!-- Google Fonts & Font Awesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -40,10 +40,6 @@
             line-height: 1.6;
             overflow-x: hidden;
             padding-bottom: 80px;
-        }
-
-        .arabic {
-            font-family: 'Amiri', serif;
         }
 
         .reveal {
@@ -238,15 +234,16 @@
             border: 1px solid var(--mint-border);
         }
 
-        .hero-arabic {
-            font-size: 36px;
+        .hero-brand-tag {
+            font-size: 32px;
             color: var(--primary-dark);
-            margin-bottom: 12px;
-            font-weight: 700;
+            margin-bottom: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
         }
 
         .hero-title {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 800;
             color: var(--text-dark);
             letter-spacing: -0.5px;
@@ -448,6 +445,7 @@
             width: 100%;
             height: 100%;
             border: none;
+            object-fit: cover;
         }
 
         .media-body {
@@ -649,11 +647,11 @@
             }
 
             .hero-title {
-                font-size: 22px;
+                font-size: 20px;
             }
 
-            .hero-arabic {
-                font-size: 28px;
+            .hero-brand-tag {
+                font-size: 26px;
             }
         }
     </style>
@@ -687,7 +685,7 @@
         <div id="tab-beranda" class="tab-content active">
             <div class="hero-card reveal">
                 <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Official Landing Page</div>
-                <div class="hero-arabic">المُحِبُّ الْمُصْطَفَى</div>
+                <div class="hero-brand-tag">MS MUHIBBUL MUSTHOFA</div>
                 <div class="hero-title" id="display-hero-title">HADROH MS MUHIBBUL MUSTHOFA</div>
                 <p class="hero-subtitle" id="display-hero-subtitle">Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.</p>
                 <div class="hero-actions">
@@ -746,7 +744,7 @@
                     <div class="info-item">
                         <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
                         <div class="info-text">
-                            <h4>Markaz / Sekretariat</h4>
+                            <h4>Markas / Sekretariat</h4>
                             <p id="display-alamat">Markaz Utama MS Muhibbul Musthofa, Indonesia</p>
                         </div>
                     </div>
@@ -754,7 +752,7 @@
                     <div class="info-item">
                         <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
                         <div class="info-text">
-                            <h4>WhatsApp Pengurus</h4>
+                            <h4>WhatsApp Admin</h4>
                             <p id="display-wa-text">+62 812-3456-789</p>
                         </div>
                     </div>
@@ -772,7 +770,7 @@
                         <div class="info-icon"><i class="fa-solid fa-share-nodes"></i></div>
                         <div class="info-text">
                             <h4>Media Sosial Resmi</h4>
-                            <p style="font-size: 12px; margin-bottom: 6px;">Ikuti dokumtasi & tayangan live kami:</p>
+                            <p style="font-size: 12px; margin-bottom: 6px;">Ikuti dokumentasi & tayangan live kami:</p>
                             <div style="display: flex; gap: 8px;">
                                 <a href="#" id="cnt-ig" target="_blank" class="social-btn" style="width:34px; height:34px; font-size:14px;"><i class="fa-brands fa-instagram"></i></a>
                                 <a href="#" id="cnt-tiktok" target="_blank" class="social-btn" style="width:34px; height:34px; font-size:14px;"><i class="fa-brands fa-tiktok"></i></a>
@@ -849,7 +847,7 @@
 
             <div class="footer-bottom">
                 <div><span class="copyright-badge">MS MUHIBBUL MUSTHOFA 2023</span></div>
-                <p>&copy; 2023 - 2026 MS MUHIBBUL MUSTHOFA. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>&copy; 2023 MS MUHIBBUL MUSTHOFA. Hak Cipta Dilindungi Undang-Undang.</p>
             </div>
         </div>
     </footer>
@@ -1034,7 +1032,7 @@
         }
 
         function triggerScrollAnimations() {
-            const reveals = document.querySelectorAll('.reveal');
+            const reveals = document.getElementById('tab-beranda').querySelectorAll('.reveal');
             reveals.forEach(el => {
                 const windowHeight = window.innerHeight;
                 const elementTop = el.getBoundingClientRect().top;
@@ -1053,4 +1051,4 @@
         };
     </script>
 </body>
-        </html>
+</html>
