@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MS Muhibbul Musthofa - Majlis Sholawat</title>
+    <title>MS Muhibbul Musthofa - Majlis Sholawat & Hadroh</title>
     <!-- Google Fonts & Font Awesome Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -13,23 +13,24 @@
             --primary: #059669;
             --primary-dark: #047857;
             --primary-light: #10b981;
+            --accent: #f59e0b;
             --mint-bg: #ecfdf5;
             --mint-border: #a7f3d0;
             --bg-light: #f8fafc;
             --white: #ffffff;
             --text-dark: #0f172a;
             --text-muted: #475569;
-            --shadow-sm: 0 2px 4px rgba(5, 150, 105, 0.05);
-            --shadow-md: 0 10px 25px -5px rgba(5, 150, 105, 0.1), 0 8px 10px -6px rgba(5, 150, 105, 0.05);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
-            --radius: 16px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(5, 150, 105, 0.12);
+            --shadow-lg: 0 20px 30px -10px rgba(5, 150, 105, 0.15);
+            --radius: 20px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             scroll-behavior: smooth;
         }
 
@@ -38,7 +39,7 @@
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            padding-bottom: 70px;
+            padding-bottom: 80px;
         }
 
         .arabic {
@@ -56,19 +57,20 @@
             transform: translateY(0);
         }
 
+        /* Modern Glass Header */
         header {
             position: sticky;
             top: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--mint-border);
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(167, 243, 208, 0.5);
             z-index: 1000;
-            padding: 12px 20px;
+            padding: 14px 20px;
             box-shadow: var(--shadow-sm);
         }
 
         .header-container {
-            max-width: 1200px;
+            max-width: 1100px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -82,41 +84,49 @@
         }
 
         .logo-icon {
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            border-radius: 12px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+            font-size: 22px;
+            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+            overflow: hidden;
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .logo-text h1 {
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--primary-dark);
+            letter-spacing: -0.3px;
             line-height: 1.2;
         }
 
         .logo-text p {
             font-size: 11px;
             color: var(--text-muted);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         nav.desktop-nav {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .nav-btn {
             background: transparent;
             border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
+            padding: 9px 18px;
+            border-radius: 30px;
             color: var(--text-muted);
             font-weight: 600;
             font-size: 13px;
@@ -124,7 +134,7 @@
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
             text-decoration: none;
         }
 
@@ -134,7 +144,7 @@
         }
 
         .nav-btn.active {
-            box-shadow: inset 0 0 0 1px var(--mint-border);
+            box-shadow: inset 0 0 0 1.5px var(--mint-border);
         }
 
         .bottom-nav {
@@ -143,46 +153,47 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
             border-top: 1px solid var(--mint-border);
-            padding: 8px 12px;
+            padding: 10px 12px;
             z-index: 1000;
             justify-content: space-around;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 -8px 20px rgba(0,0,0,0.06);
         }
 
         .bottom-nav-item {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 3px;
+            gap: 4px;
             background: none;
             border: none;
             color: var(--text-muted);
             font-size: 11px;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
             width: 25%;
             text-decoration: none;
         }
 
         .bottom-nav-item i {
-            font-size: 18px;
+            font-size: 19px;
             transition: transform 0.2s ease;
         }
 
         .bottom-nav-item.active {
             color: var(--primary);
-            font-weight: 700;
+            font-weight: 800;
         }
 
         .bottom-nav-item.active i {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
         .main-container {
-            max-width: 1100px;
-            margin: 20px auto;
+            max-width: 1050px;
+            margin: 25px auto;
             padding: 0 16px;
         }
 
@@ -196,53 +207,58 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* Modern Hero Banner */
         .hero-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
             border: 1px solid var(--mint-border);
             border-radius: var(--radius);
-            padding: 35px 25px;
+            padding: 40px 25px;
             text-align: center;
-            box-shadow: var(--shadow-md);
-            margin-bottom: 25px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
             position: relative;
             overflow: hidden;
         }
 
-        .hero-card::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            right: -50px;
-            width: 150px;
-            height: 150px;
-            background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
-            border-radius: 50%;
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #dcfce7;
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--mint-border);
         }
 
         .hero-arabic {
-            font-size: 32px;
+            font-size: 36px;
             color: var(--primary-dark);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-weight: 700;
         }
 
         .hero-title {
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 800;
-            color: var(--primary-dark);
-            letter-spacing: 0.5px;
-            margin-bottom: 10px;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
         }
 
         .hero-subtitle {
             font-size: 14px;
             color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 20px;
+            max-width: 620px;
+            margin: 0 auto 24px;
+            line-height: 1.7;
         }
 
         .hero-actions {
@@ -252,16 +268,46 @@
             flex-wrap: wrap;
         }
 
+        .social-hero-box {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary-dark);
+            border: 1px solid var(--mint-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
         .btn-primary {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
             border: none;
-            padding: 12px 24px;
+            padding: 12px 26px;
             border-radius: 30px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+            box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
             transition: all 0.3s ease;
             text-decoration: none;
             display: inline-flex;
@@ -271,16 +317,16 @@
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(5, 150, 105, 0.4);
+            box-shadow: 0 8px 22px rgba(5, 150, 105, 0.45);
         }
 
         .btn-secondary {
             background: white;
             color: var(--primary-dark);
-            border: 1px solid var(--mint-border);
-            padding: 12px 24px;
+            border: 1.5px solid var(--mint-border);
+            padding: 12px 26px;
             border-radius: 30px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 14px;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -298,16 +344,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .section-title {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 19px;
+            font-weight: 800;
             color: var(--text-dark);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .section-title i {
@@ -316,35 +362,34 @@
 
         .grid-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 18px;
         }
 
         .card {
             background: white;
             border-radius: var(--radius);
-            border: 1px solid rgba(226, 232, 240, 0.8);
-            padding: 18px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            padding: 22px;
             box-shadow: var(--shadow-sm);
             transition: all 0.3s ease;
-            position: relative;
         }
 
         .card:hover {
             border-color: var(--mint-border);
-            transform: translateY(-3px);
+            transform: translateY(-4px);
             box-shadow: var(--shadow-md);
         }
 
-        .badge {
+        .card-badge {
             display: inline-block;
             background: var(--mint-bg);
             color: var(--primary-dark);
             font-size: 11px;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 4px 12px;
             border-radius: 12px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             border: 1px solid var(--mint-border);
         }
 
@@ -352,7 +397,7 @@
             font-size: 16px;
             font-weight: 700;
             color: var(--text-dark);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
 
         .card-info {
@@ -360,34 +405,33 @@
             color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
+            gap: 10px;
+            margin-bottom: 8px;
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
         }
 
         .media-card {
             background: white;
             border-radius: var(--radius);
-            border: 1px solid rgba(226, 232, 240, 0.8);
+            border: 1px solid rgba(226, 232, 240, 0.9);
             overflow: hidden;
             box-shadow: var(--shadow-sm);
             transition: all 0.3s ease;
-            position: relative;
         }
 
         .media-card:hover {
             box-shadow: var(--shadow-md);
-            transform: translateY(-3px);
+            transform: translateY(-4px);
         }
 
         .media-preview {
             width: 100%;
-            height: 180px;
+            height: 190px;
             object-fit: cover;
             background: #e2e8f0;
             display: block;
@@ -395,7 +439,7 @@
 
         .media-video-container {
             width: 100%;
-            height: 180px;
+            height: 190px;
             background: #000;
         }
 
@@ -407,12 +451,12 @@
         }
 
         .media-body {
-            padding: 12px 15px;
+            padding: 14px 16px;
         }
 
         .media-caption {
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 700;
             color: var(--text-dark);
             margin-bottom: 4px;
         }
@@ -423,22 +467,22 @@
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .form-group label {
             display: block;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text-dark);
             margin-bottom: 6px;
         }
 
         .form-control {
             width: 100%;
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
             font-size: 13px;
             outline: none;
             transition: all 0.2s ease;
@@ -448,7 +492,138 @@
         .form-control:focus {
             border-color: var(--primary);
             background: white;
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
+        }
+
+        /* Modern Contact Grid Layout */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .contact-info-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--mint-border);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .info-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            border: 1px solid var(--mint-border);
+        }
+
+        .info-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .info-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Professional Footer */
+        footer {
+            background: white;
+            border-top: 1px solid var(--mint-border);
+            margin-top: 50px;
+            padding: 40px 20px 25px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.02);
+        }
+
+        .footer-container {
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-brand h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 14px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(226, 232, 240, 0.8);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .copyright-badge {
+            display: inline-block;
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            border: 1px solid var(--mint-border);
         }
 
         @media (max-width: 768px) {
@@ -460,8 +635,17 @@
                 display: flex;
             }
 
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
             .hero-card {
-                padding: 25px 15px;
+                padding: 30px 18px;
             }
 
             .hero-title {
@@ -469,7 +653,7 @@
             }
 
             .hero-arabic {
-                font-size: 26px;
+                font-size: 28px;
             }
         }
     </style>
@@ -479,7 +663,7 @@
     <header>
         <div class="header-container">
             <div class="logo-box">
-                <div class="logo-icon">
+                <div class="logo-icon" id="site-logo-container">
                     <i class="fa-solid fa-mosque"></i>
                 </div>
                 <div class="logo-text">
@@ -492,7 +676,7 @@
                 <button class="nav-btn active" onclick="switchTab('beranda')"><i class="fa-solid fa-house"></i> Beranda</button>
                 <button class="nav-btn" onclick="switchTab('jadwal')"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
                 <button class="nav-btn" onclick="switchTab('galeri')"><i class="fa-solid fa-images"></i> Galeri Hadroh</button>
-                <button class="nav-btn" onclick="switchTab('kontak')"><i class="fa-solid fa-phone"></i> Undangan</button>
+                <button class="nav-btn" onclick="switchTab('kontak')"><i class="fa-solid fa-paper-plane"></i> Undangan</button>
             </nav>
         </div>
     </header>
@@ -502,6 +686,7 @@
         <!-- TAB BERANDA -->
         <div id="tab-beranda" class="tab-content active">
             <div class="hero-card reveal">
+                <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Official Landing Page</div>
                 <div class="hero-arabic">المُحِبُّ الْمُصْطَفَى</div>
                 <div class="hero-title" id="display-hero-title">HADROH MS MUHIBBUL MUSTHOFA</div>
                 <p class="hero-subtitle" id="display-hero-subtitle">Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.</p>
@@ -509,12 +694,19 @@
                     <button class="btn-primary" onclick="switchTab('jadwal')"><i class="fa-regular fa-calendar-check"></i> Lihat Jadwal Sholawat</button>
                     <button class="btn-secondary" onclick="switchTab('kontak')"><i class="fa-brands fa-whatsapp"></i> Undang Hadroh / Majlis</button>
                 </div>
+
+                <!-- Tombol Media Sosial Hero -->
+                <div class="social-hero-box">
+                    <a href="#" id="hero-social-ig" target="_blank" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" id="hero-social-tiktok" target="_blank" class="social-btn" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#" id="hero-social-yt" target="_blank" class="social-btn" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
             </div>
 
-            <div class="card reveal" style="background: linear-gradient(135deg, var(--mint-bg), #fff); border-color: var(--mint-border); text-align: center; margin-bottom: 25px;">
-                <i class="fa-solid fa-quote-left" style="font-size: 24px; color: var(--primary); margin-bottom: 10px;"></i>
+            <div class="card reveal" style="background: linear-gradient(135deg, var(--mint-bg), #fff); border-color: var(--mint-border); text-align: center; margin-bottom: 30px;">
+                <i class="fa-solid fa-quote-left" style="font-size: 26px; color: var(--primary); margin-bottom: 10px;"></i>
                 <p style="font-style: italic; font-size: 14px; color: var(--text-dark);" id="display-quote">"Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan."</p>
-                <small style="color: var(--primary-dark); font-weight: 700; display: block; margin-top: 8px;">- Pengasuh MS Muhibbul Musthofa</small>
+                <small style="color: var(--primary-dark); font-weight: 700; display: block; margin-top: 10px;">- Pengasuh MS Muhibbul Musthofa</small>
             </div>
 
             <div class="section-header reveal">
@@ -542,27 +734,81 @@
 
         <!-- TAB KONTAK / UNDANGAN -->
         <div id="tab-kontak" class="tab-content">
-            <div class="hero-card">
-                <i class="fa-solid fa-envelope-open-text" style="font-size: 40px; color: var(--primary); margin-bottom: 12px;"></i>
-                <h2 style="font-size: 20px; color: var(--primary-dark); margin-bottom: 8px;">Undang Hadroh MS Muhibbul Musthofa</h2>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">Untuk Acara Walimatul Ursy, Sunatan, Maulid Nabi, Isra Mi'raj, maupun Rutinan Majlis.</p>
-                
-                <div style="max-width: 400px; margin: 0 auto; text-align: left;">
+            <div class="section-header">
+                <div class="section-title"><i class="fa-solid fa-envelope-open-text"></i> Layanan Undangan & Informasi Majlis</div>
+            </div>
+            
+            <div class="contact-grid">
+                <!-- Info Kontak & Alamat -->
+                <div class="contact-info-card">
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-bottom: 20px;">Informasi Pengurus Majlis</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="info-text">
+                            <h4>Markaz / Sekretariat</h4>
+                            <p id="display-alamat">Markaz Utama MS Muhibbul Musthofa, Indonesia</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="info-text">
+                            <h4>WhatsApp Pengurus</h4>
+                            <p id="display-wa-text">+62 812-3456-789</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
+                        <div class="info-text">
+                            <h4>Email Resmi</h4>
+                            <p id="display-email">ms.muhibbulmusthofa@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Box in Contact Section -->
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fa-solid fa-share-nodes"></i></div>
+                        <div class="info-text">
+                            <h4>Media Sosial Resmi</h4>
+                            <p style="font-size: 12px; margin-bottom: 6px;">Ikuti dokumtasi & tayangan live kami:</p>
+                            <div style="display: flex; gap: 8px;">
+                                <a href="#" id="cnt-ig" target="_blank" class="social-btn" style="width:34px; height:34px; font-size:14px;"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" id="cnt-tiktok" target="_blank" class="social-btn" style="width:34px; height:34px; font-size:14px;"><i class="fa-brands fa-tiktok"></i></a>
+                                <a href="#" id="cnt-yt" target="_blank" class="social-btn" style="width:34px; height:34px; font-size:14px;"><i class="fa-brands fa-youtube"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--mint-bg); border-radius: 14px; padding: 16px; border: 1px solid var(--mint-border); margin-top: 15px;">
+                        <small style="color: var(--primary-dark); font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-circle-info"></i> Catatan Layanan Undangan
+                        </small>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+                            Permohonan jadwal hadroh sebaiknya dikonfirmasikan sekurang-kurangnya 1 minggu sebelum tanggal pelaksanaan acara.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form Undangan WA -->
+                <div class="contact-info-card">
+                    <h3 style="font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-bottom: 20px;">Form Online Undangan</h3>
                     <div class="form-group">
                         <label>Nama Sa'adah / Sohibul Hajat</label>
                         <input type="text" id="undangan-nama" class="form-control" placeholder="Nama Anda">
                     </div>
                     <div class="form-group">
                         <label>Jenis Acara</label>
-                        <input type="text" id="undangan-acara" class="form-control" placeholder="Contoh: Walimatul Ursy / Rutinan">
+                        <input type="text" id="undangan-acara" class="form-control" placeholder="Walimatul Ursy / Rutinan / Maulid">
                     </div>
                     <div class="form-group">
                         <label>Tanggal & Waktu Acara</label>
                         <input type="text" id="undangan-tgl" class="form-control" placeholder="Hari, Tanggal & Jam Acara">
                     </div>
                     <div class="form-group">
-                        <label>Lokasi Acara</label>
-                        <textarea id="undangan-lokasi" class="form-control" rows="2" placeholder="Alamat Lengkap Acara"></textarea>
+                        <label>Lokasi / Alamat Lengkap Acara</label>
+                        <textarea id="undangan-lokasi" class="form-control" rows="2" placeholder="Alamat Lengkap Tempat Acara"></textarea>
                     </div>
                     <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="kirimPesanWA()">
                         <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Kirim Format Undangan via WA
@@ -572,6 +818,41 @@
         </div>
 
     </div>
+
+    <!-- Modern Professional Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>MS MUHIBBUL MUSTHOFA</h3>
+                    <p>Wadah silaturahmi dan syiar Islam melalui alunan hadroh serta sholawat majlis untuk menggapai ridho Allah SWT dan syafaat Baginda Nabi Muhammad SAW.</p>
+                </div>
+                <div>
+                    <div class="footer-title">Navigasi Utama</div>
+                    <ul class="footer-links">
+                        <li><a href="javascript:void(0)" onclick="switchTab('beranda')">Beranda</a></li>
+                        <li><a href="javascript:void(0)" onclick="switchTab('jadwal')">Jadwal Sholawat</a></li>
+                        <li><a href="javascript:void(0)" onclick="switchTab('galeri')">Galeri Kegiatan</a></li>
+                        <li><a href="javascript:void(0)" onclick="switchTab('kontak')">Undang Hadroh</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-title">Media Sosial & Kontak</div>
+                    <ul class="footer-links">
+                        <li><a href="#" id="ft-ig" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#" id="ft-tiktok" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
+                        <li><a href="#" id="ft-yt" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+                        <li><a href="javascript:void(0)" id="ft-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div><span class="copyright-badge">MS MUHIBBUL MUSTHOFA 2023</span></div>
+                <p>&copy; 2023 - 2026 MS MUHIBBUL MUSTHOFA. Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+        </div>
+    </footer>
 
     <!-- Bottom Nav Mobile -->
     <div class="bottom-nav">
@@ -585,13 +866,19 @@
             <i class="fa-solid fa-images"></i> Galeri
         </button>
         <button class="bottom-nav-item" onclick="switchTab('kontak')" id="bnav-kontak">
-            <i class="fa-solid fa-phone"></i> Undangan
+            <i class="fa-solid fa-paper-plane"></i> Undangan
         </button>
     </div>
 
     <script>
         let appData = {
+            profileLogo: "",
             waNumber: "628123456789",
+            email: "ms.muhibbulmusthofa@gmail.com",
+            alamat: "Markaz Utama MS Muhibbul Musthofa, Indonesia",
+            instagram: "https://instagram.com",
+            tiktok: "https://tiktok.com",
+            youtube: "https://youtube.com",
             heroTitle: "HADROH MS MUHIBBUL MUSTHOFA",
             heroSubtitle: "Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.",
             quote: "Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan.",
@@ -643,6 +930,40 @@
             document.getElementById('display-hero-subtitle').innerText = appData.heroSubtitle;
             document.getElementById('display-quote').innerText = `"${appData.quote}"`;
 
+            // Contact & Social Media details
+            const waNum = appData.waNumber || "628123456789";
+            const emailAddr = appData.email || "ms.muhibbulmusthofa@gmail.com";
+            const alamatTxt = appData.alamat || "Markaz Utama MS Muhibbul Musthofa, Indonesia";
+            const igUrl = appData.instagram || "https://instagram.com";
+            const tiktokUrl = appData.tiktok || "https://tiktok.com";
+            const ytUrl = appData.youtube || "https://youtube.com";
+
+            document.getElementById('display-wa-text').innerText = "+" + waNum;
+            document.getElementById('display-email').innerText = emailAddr;
+            document.getElementById('display-alamat').innerText = alamatTxt;
+
+            // Update Social Links Across Sections
+            document.getElementById('hero-social-ig').href = igUrl;
+            document.getElementById('hero-social-tiktok').href = tiktokUrl;
+            document.getElementById('hero-social-yt').href = ytUrl;
+
+            document.getElementById('cnt-ig').href = igUrl;
+            document.getElementById('cnt-tiktok').href = tiktokUrl;
+            document.getElementById('cnt-yt').href = ytUrl;
+
+            document.getElementById('ft-ig').href = igUrl;
+            document.getElementById('ft-tiktok').href = tiktokUrl;
+            document.getElementById('ft-yt').href = ytUrl;
+            document.getElementById('ft-wa').href = `https://wa.me/${waNum}`;
+
+            // Render Profile Logo / Default Icon
+            const logoContainer = document.getElementById('site-logo-container');
+            if(appData.profileLogo) {
+                logoContainer.innerHTML = `<img src="${appData.profileLogo}" class="logo-img" alt="Logo Majlis">`;
+            } else {
+                logoContainer.innerHTML = `<i class="fa-solid fa-mosque"></i>`;
+            }
+
             const homeJadwalBox = document.getElementById('home-agenda-list');
             const fullJadwalBox = document.getElementById('agenda-full-list');
             homeJadwalBox.innerHTML = '';
@@ -651,7 +972,7 @@
             appData.jadwal.forEach((item, index) => {
                 const cardHtml = `
                     <div class="card">
-                        <span class="badge"><i class="fa-solid fa-bullhorn"></i> Agenda Majlis</span>
+                        <span class="card-badge"><i class="fa-solid fa-bullhorn"></i> Agenda Majlis</span>
                         <div class="card-title">${item.title}</div>
                         <div class="card-info"><i class="fa-regular fa-calendar" style="color:var(--primary);"></i> ${item.date}</div>
                         <div class="card-info"><i class="fa-regular fa-clock" style="color:var(--primary);"></i> ${item.time}</div>
@@ -732,4 +1053,4 @@
         };
     </script>
 </body>
-</html>
+        </html>
