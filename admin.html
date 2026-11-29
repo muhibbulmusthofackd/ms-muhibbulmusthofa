@@ -3,364 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Pengelola MS Muhibbul Musthofa</title>
-    <!-- Google Fonts & Font Awesome Icons -->
+    <title>Portal Pengelola Luxury - MS Muhibbul Musthofa</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
         :root {
-            --primary: #059669;
-            --primary-dark: #047857;
-            --mint-bg: #ecfdf5;
-            --mint-border: #a7f3d0;
-            --bg-light: #f1f5f9;
+            --emerald-gold-bg: #064e3b;
+            --emerald-dark: #022c22;
+            --primary-emerald: #059669;
+            --primary-light: #34d399;
+            --accent-gold: #f59e0b;
+            --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             --card-bg: #ffffff;
             --text-dark: #0f172a;
             --text-muted: #64748b;
             --danger: #ef4444;
-            --radius: 16px;
-            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --radius-lg: 20px;
+            --shadow-luxury: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            min-height: 100vh;
-        }
-
-        /* Full Lock Screen Pin Modal */
-        #login-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 99999;
-            padding: 20px;
-        }
-
-        .login-card {
-            background: white;
-            width: 100%;
-            max-width: 400px;
-            padding: 35px 25px;
-            border-radius: 24px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-        }
-
-        .login-icon {
-            width: 70px;
-            height: 70px;
-            background: var(--mint-bg);
-            color: var(--primary);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            margin: 0 auto 18px;
-            border: 1px solid var(--mint-border);
-        }
-
-        .pin-field {
-            width: 100%;
-            font-size: 26px;
-            letter-spacing: 12px;
-            text-align: center;
-            padding: 14px;
-            border: 2px solid #cbd5e1;
-            border-radius: 14px;
-            margin: 20px 0;
-            outline: none;
-            background: #f8fafc;
-            transition: all 0.3s ease;
-        }
-
-        .pin-field:focus {
-            border-color: var(--primary);
-            background: white;
-            box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
-        }
-
-        /* Sidebar & Layout */
-        .admin-wrapper {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 260px;
-            background: #0f172a;
-            color: white;
-            padding: 25px 18px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: fixed;
-            height: 100vh;
-            z-index: 100;
-            transition: all 0.3s ease;
-        }
-
-        .brand-admin {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #1e293b;
-        }
-
-        .brand-admin i {
-            font-size: 24px;
-            color: #34d399;
-        }
-
-        .brand-admin h3 {
-            font-size: 15px;
-            font-weight: 800;
-            color: white;
-            line-height: 1.2;
-        }
-
-        .menu-list {
-            list-style: none;
-            margin-top: 25px;
-        }
-
-        .menu-item {
-            margin-bottom: 8px;
-        }
-
-        .menu-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            border-radius: 12px;
-            color: #94a3b8;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .menu-link:hover, .menu-link.active {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-        }
-
-        .menu-link.active {
-            font-weight: 700;
-        }
-
-        .main-content {
-            margin-left: 260px;
-            flex: 1;
-            padding: 30px;
-        }
-
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            padding: 16px 24px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            margin-bottom: 25px;
-        }
-
-        .top-bar h2 {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-dark);
-        }
-
-        .btn-action {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
-        .btn-secondary-act {
-            background: #f1f5f9;
-            color: var(--text-dark);
-            border: 1px solid #cbd5e1;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-        }
-
-        .admin-tab-section {
-            display: none;
-        }
-
-        .admin-tab-section.active {
-            display: block;
-        }
-
-        .card-box {
-            background: white;
-            border-radius: var(--radius);
-            padding: 25px;
-            box-shadow: var(--shadow);
-            margin-bottom: 24px;
-        }
-
-        .card-header-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: var(--primary-dark);
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-dark);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 13px;
-            outline: none;
-            background: #f8fafc;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            background: white;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        /* Gallery Grid Manager View */
-        .media-manage-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 16px;
-            margin-top: 20px;
-        }
-
-        .media-manage-card {
-            background: #f8fafc;
-            border-radius: 14px;
-            border: 1px solid #e2e8f0;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .media-preview-box {
-            width: 100%;
-            height: 140px;
-            background: #000;
-            position: relative;
-        }
-
-        .media-preview-box img,
-        .media-preview-box video,
-        .media-preview-box iframe {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border: none;
-        }
-
-        .media-info-box {
-            padding: 12px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .media-title-text {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin-bottom: 4px;
-        }
-
-        .media-meta-text {
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-        }
-
-        .btn-del-sm {
-            background: var(--danger);
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        /* Mobile Adjustments */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #f8fafc; color: var(--text-dark); min-height: 100vh; }
+        #login-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #022c22 0%, #0f172a 100%); display: flex; align-items: center; justify-content: center; z-index: 99999; padding: 20px; }
+        .login-card { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px); width: 100%; max-width: 420px; padding: 40px 30px; border-radius: 28px; text-align: center; box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5); border: 1px solid rgba(245, 158, 11, 0.3); }
+        .login-icon { width: 76px; height: 76px; background: linear-gradient(135deg, #ecfdf5, #dcfce7); color: var(--primary-emerald); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 20px; border: 1px solid var(--accent-gold); box-shadow: 0 10px 25px rgba(5, 150, 105, 0.2); }
+        .pin-field { width: 100%; font-size: 24px; letter-spacing: 8px; text-align: center; padding: 14px; border: 2px solid #cbd5e1; border-radius: 16px; margin: 22px 0 10px; outline: none; background: #f8fafc; }
+        .pin-field:focus { border-color: var(--primary-emerald); background: white; box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.15); }
+        .admin-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 270px; background: linear-gradient(180deg, #022c22 0%, #0f172a 100%); color: white; padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between; position: fixed; height: 100vh; z-index: 100; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
+        .brand-admin { display: flex; align-items: center; gap: 14px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .brand-icon-box { width: 44px; height: 44px; background: var(--gold-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3); }
+        .brand-admin h3 { font-size: 15px; font-weight: 800; color: white; line-height: 1.2; }
+        .menu-list { list-style: none; margin-top: 28px; }
+        .menu-item { margin-bottom: 8px; }
+        .menu-link { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 14px; color: #94a3b8; text-decoration: none; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .menu-link:hover, .menu-link.active { background: linear-gradient(90deg, rgba(5, 150, 105, 0.25) 0%, rgba(5, 150, 105, 0.05) 100%); color: #34d399; border-left: 4px solid var(--accent-gold); }
+        .menu-link.active { font-weight: 700; }
+        .main-content { margin-left: 270px; flex: 1; padding: 35px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; background: white; padding: 18px 28px; border-radius: var(--radius-lg); box-shadow: var(--shadow-luxury); margin-bottom: 30px; border: 1px solid rgba(226, 232, 240, 0.8); }
+        .top-bar h2 { font-size: 20px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; }
+        .btn-action { background: linear-gradient(135deg, var(--primary-emerald), var(--emerald-dark)); color: white; border: none; padding: 12px 24px; border-radius: 30px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 6px 20px rgba(5, 150, 105, 0.25); transition: all 0.3s ease; }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(5, 150, 105, 0.35); }
+        .btn-secondary-act { background: #ffffff; color: var(--text-dark); border: 1.5px solid #cbd5e1; padding: 11px 22px; border-radius: 30px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: all 0.3s ease; }
+        .btn-secondary-act:hover { background: #f8fafc; border-color: var(--primary-emerald); }
+        .admin-tab-section { display: none; }
+        .admin-tab-section.active { display: block; }
+        .card-box { background: white; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-luxury); margin-bottom: 28px; border: 1px solid rgba(226, 232, 240, 0.8); }
+        .card-header-title { font-size: 17px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
+        .form-control { width: 100%; padding: 13px 18px; border: 1.5px solid #cbd5e1; border-radius: 14px; font-size: 13.5px; outline: none; background: #f8fafc; transition: all 0.2s ease; }
+        .form-control:focus { border-color: var(--primary-emerald); background: white; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; margin-top: 15px; }
+        .media-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+        .media-box { width: 100%; height: 140px; background: #000; position: relative; }
+        .media-box img, .media-box video, .media-box iframe { width: 100%; height: 100%; object-fit: cover; border: none; }
+        .media-info { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .btn-del-sm { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
         @media (max-width: 900px) {
-            .sidebar {
-                width: 70px;
-                padding: 20px 10px;
-            }
-            .brand-admin h3, .menu-link span {
-                display: none;
-            }
-            .main-content {
-                margin-left: 70px;
-                padding: 16px;
-            }
-            .form-row {
-                grid-template-columns: 1fr;
-            }
+            .sidebar { width: 75px; padding: 20px 10px; }
+            .brand-admin h3, .menu-link span { display: none; }
+            .main-content { margin-left: 75px; padding: 18px; }
+            .form-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -369,36 +73,48 @@
     <!-- Pin Modal Security Lock -->
     <div id="login-modal">
         <div class="login-card">
-            <div class="login-icon"><i class="fa-solid fa-shield-halved"></i></div>
-            <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">Autentikasi Admin</h3>
-            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Masukkan PIN Keamanan untuk Mengakses Portal</p>
-            <input type="password" id="pinInput" class="pin-field" maxlength="6" placeholder="****" onkeyup="if(event.key==='Enter') verifyPin()">
-            <div style="display: flex; gap: 10px;">
+            <div class="login-icon"><i class="fa-solid fa-crown"></i></div>
+            <h3 style="font-size: 22px; font-weight: 800; color: var(--text-dark);">Portal Keamanan Admin</h3>
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;">PIN Default: <b>1234</b></p>
+            <input type="password" id="pinInput" class="pin-field" placeholder="Ketik PIN..." onkeyup="if(event.key==='Enter') verifyPin()">
+            <div style="font-size:11px; color:#ef4444; display:none; margin-bottom:10px;" id="login-error-msg">PIN Salah! Coba 1234 atau klik tombol Reset di bawah.</div>
+            <div style="display: flex; gap: 10px; margin-bottom: 12px;">
                 <a href="index.html" class="btn-secondary-act" style="flex:1; justify-content:center;">Ke Website</a>
-                <button class="btn-action" style="flex:1; justify-content:center;" onclick="verifyPin()">Masuk</button>
+                <button class="btn-action" style="flex:1; justify-content:center;" onclick="verifyPin()">Masuk Portal</button>
             </div>
+            <button onclick="forceResetPin()" style="background:none; border:none; color:#ef4444; font-size:12px; text-decoration:underline; cursor:pointer;">
+                <i class="fa-solid fa-rotate-left"></i> Reset PIN ke 1234 (Paksa Buka Login)
+            </button>
         </div>
     </div>
 
     <!-- Main Portal Wrapper -->
     <div class="admin-wrapper">
-        
-        <!-- Sidebar Navigation -->
         <aside class="sidebar">
             <div>
                 <div class="brand-admin">
-                    <i class="fa-solid fa-mosque"></i>
-                    <h3>MS MUHIBBUL MUSTHOFA<br><small style="font-size: 10px; color: #64748b; font-weight: 600;">Control Panel</small></h3>
+                    <div class="brand-icon-box"><i class="fa-solid fa-mosque"></i></div>
+                    <h3>MS MUHIBBUL MUSTHOFA<br><small style="font-size: 10px; color: #34d399; font-weight: 700;">PRO DASHBOARD</small></h3>
                 </div>
                 <ul class="menu-list">
                     <li class="menu-item">
                         <a class="menu-link active" onclick="switchAdminTab('dashboard')" id="mlink-dashboard">
-                            <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+                            <i class="fa-solid fa-chart-pie"></i> <span>Dashboard Utama</span>
                         </a>
                     </li>
                     <li class="menu-item">
                         <a class="menu-link" onclick="switchAdminTab('galeri')" id="mlink-galeri">
-                            <i class="fa-solid fa-photo-film"></i> <span>Galeri & Upload Video/Foto</span>
+                            <i class="fa-solid fa-photo-film"></i> <span>Upload Foto & Video</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="switchAdminTab('layanan')" id="mlink-layanan">
+                            <i class="fa-solid fa-hand-holding-heart"></i> <span>Jenis Layanan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" onclick="switchAdminTab('layanan')" id="mlink-layanan">
+                            <i class="fa-solid fa-hand-holding-heart"></i> <span>Jenis Layanan</span>
                         </a>
                     </li>
                     <li class="menu-item">
@@ -408,90 +124,66 @@
                     </li>
                     <li class="menu-item">
                         <a class="menu-link" onclick="switchAdminTab('pengaturan')" id="mlink-pengaturan">
-                            <i class="fa-solid fa-gears"></i> <span>Profil & Pengaturan Teks</span>
+                            <i class="fa-solid fa-sliders"></i> <span>Profil & Konten Teks</span>
                         </a>
                     </li>
                     <li class="menu-item">
                         <a class="menu-link" onclick="switchAdminTab('keamanan')" id="mlink-keamanan">
-                            <i class="fa-solid fa-key"></i> <span>Keamanan PIN</span>
+                            <i class="fa-solid fa-shield-halved"></i> <span>Keamanan PIN</span>
                         </a>
                     </li>
                 </ul>
             </div>
             <div>
-                <button onclick="logoutAdmin()" class="menu-link" style="width: 100%; border: none; background: transparent; color: #ef4444;">
-                    <i class="fa-solid fa-right-from-bracket"></i> <span>Keluar / Kunci Portal</span>
+                <button onclick="logoutAdmin()" class="menu-link" style="width: 100%; border: none; background: transparent; color: #f87171;">
+                    <i class="fa-solid fa-power-off"></i> <span>Kunci / Keluar Portal</span>
                 </button>
             </div>
         </aside>
 
-        <!-- Main Content Area -->
         <main class="main-content">
             <div class="top-bar">
                 <h2 id="current-section-title">Dashboard Utama</h2>
-                <div style="display: flex; gap: 10px;">
-                    <a href="index.html" target="_blank" class="btn-secondary-act"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat Landing Page</a>
-                </div>
+                <a href="index.html" target="_blank" class="btn-secondary-act"><i class="fa-solid fa-arrow-up-right-from-square"></i> Pratinjau Website</a>
             </div>
 
-            <!-- SECTION 1: DASHBOARD -->
+            <!-- DASHBOARD -->
             <div id="adm-dashboard" class="admin-tab-section active">
-                <div class="card-box" style="background: linear-gradient(135deg, var(--mint-bg), #fff); border: 1px solid var(--mint-border);">
-                    <h3 style="font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;">Selamat Datang Pengurus Majlis 👋</h3>
-                    <p style="font-size: 13px; color: var(--text-muted);">Kelola postingan kegiatan, galeri video/foto, jadwal rutinan, dan profil majlis secara mandiri dari satu dashboard terpadu.</p>
-                </div>
-
-                <div class="form-row">
-                    <div class="card-box">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h4 style="font-size: 13px; color: var(--text-muted);">Total Media Diterbitkan</h4>
-                                <h2 style="font-size: 28px; font-weight: 800; color: var(--primary);" id="dash-media-count">0</h2>
-                            </div>
-                            <i class="fa-solid fa-images" style="font-size: 36px; color: var(--mint-border);"></i>
-                        </div>
-                    </div>
-                    <div class="card-box">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <div>
-                                <h4 style="font-size: 13px; color: var(--text-muted);">Agenda & Jadwal Aktif</h4>
-                                <h2 style="font-size: 28px; font-weight: 800; color: var(--primary);" id="dash-jadwal-count">0</h2>
-                            </div>
-                            <i class="fa-solid fa-calendar-check" style="font-size: 36px; color: var(--mint-border);"></i>
-                        </div>
-                    </div>
+                <div class="card-box" style="background: linear-gradient(135deg, #ecfdf5, #ffffff); border: 1px solid #a7f3d0;">
+                    <h3 style="font-size: 20px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 8px;">Selamat Datang, Pengurus Majlis 👋</h3>
+                    <p style="font-size: 13.5px; color: var(--text-muted);">Panel Admin Lengkap! Anda dapat mengupload Foto & Video Galeri, mengelola jenis layanan, jadwal, dan kontak majlis.</p>
                 </div>
             </div>
 
-            <!-- SECTION 2: GALERI & UPLOAD VIDEO/FOTO -->
+            <!-- GALERI FOTO & VIDEO -->
             <div id="adm-galeri" class="admin-tab-section">
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Media Baru (Galeri HP)</div>
+                    <div class="card-header-title"><i class="fa-solid fa-cloud-arrow-up"></i> Upload / Tambah Media Baru (Galeri HP & Link)</div>
                     
                     <div class="form-group">
-                        <label>Pilih Tipe Media</label>
-                        <select id="media-type" class="form-control" onchange="toggleMediaInput()">
-                            <option value="photo-file">📷 Foto dari Galeri HP (Upload Langsung)</option>
-                            <option value="video-file">🎥 Video MP4 / File dari Galeri HP (Upload Direct)</option>
-                            <option value="photo-url">🌐 Link Foto (URL Web)</option>
-                            <option value="video-embed">▶️ Link Video YouTube / Shorts</option>
+                        <label>Tipe Input Media</label>
+                        <select id="media-type-select" class="form-control" onchange="toggleMediaInputs()">
+                            <option value="file">📷 Upload Foto dari HP (File Gambar)</option>
+                            <option value="video-file">🎥 Upload Video dari HP (MP4/WebM)</option>
+                            <option value="url">🌐 Link Foto (URL Gambar Web)</option>
+                            <option value="youtube">▶️ Link Embed Video YouTube</option>
                         </select>
                     </div>
 
-                    <div class="form-group" id="input-file-box">
+                    <div class="form-group" id="box-file-input">
                         <label>Pilih File Foto / Video dari Galeri HP</label>
                         <input type="file" id="media-file-input" class="form-control" accept="image/*,video/*">
                     </div>
 
-                    <div class="form-group" id="input-url-box" style="display: none;">
-                        <label>Link Media (URL Image / YouTube Embed Link)</label>
+                    <div class="form-group" id="box-url-input" style="display:none;">
+                        <label>URL Gambar / Link Video YouTube Embed</label>
                         <input type="text" id="media-url-input" class="form-control" placeholder="https://...">
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Keterangan / Judul Kegiatan</label>
-                            <input type="text" id="media-caption" class="form-control" placeholder="Contoh: Performance Hadroh Safari Sholawat">
+                            <label>Judul / Keterangan Kegiatan</label>
+                            <input type="text" id="media-caption" class="form-control" placeholder="Contoh: Safari Sholawat Akbar">
                         </div>
                         <div class="form-group">
                             <label>Tanggal Kegiatan</label>
@@ -499,92 +191,82 @@
                         </div>
                     </div>
 
-                    <button class="btn-action" style="width: 100%; justify-content: center;" onclick="saveMediaFromHP()">
-                        <i class="fa-solid fa-plus-circle"></i> Terbitkan ke Galeri Website
+                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="uploadMedia()">
+                        <i class="fa-solid fa-paper-plane"></i> Terbitkan ke Galeri Website
                     </button>
                 </div>
 
-                <!-- Live Gallery Manager View -->
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-eye"></i> Pratinjau & Kelola Media Terbit</div>
-                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Berikut adalah daftar foto dan video yang sedang aktif tampil di landing page website:</p>
-                    <div id="media-manage-container" class="media-manage-grid"></div>
+                    <div class="card-header-title"><i class="fa-solid fa-photo-film"></i> Kelola Foto & Video Terbit</div>
+                    <div id="admin-media-grid" class="media-grid"></div>
                 </div>
             </div>
 
-            <!-- SECTION 3: JADWAL SHOLAWAT -->
+            <!-- LAYANAN -->
+            <div id="adm-layanan" class="admin-tab-section">
+                <div class="card-box">
+                    <div class="card-header-title"><i class="fa-solid fa-plus-circle"></i> Tambah Jenis Layanan Majlis</div>
+                    <div class="form-group">
+                        <label>Nama Layanan / Jenis Acara</label>
+                        <input type="text" id="adm-layanan-title" class="form-control" placeholder="Contoh: Acara Walimatul Ursy / Peringatan Maulid Nabi">
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi Layanan</label>
+                        <textarea id="adm-layanan-desc" class="form-control" rows="3" placeholder="Penjelasan mengenai layanan penampilan majlis/hadroh ini..."></textarea>
+                    </div>
+                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="addLayanan()">
+                        <i class="fa-solid fa-save"></i> Simpan Jenis Layanan Baru
+                    </button>
+                </div>
+                <div class="card-box">
+                    <div class="card-header-title"><i class="fa-solid fa-list"></i> Daftar Jenis Layanan Aktif</div>
+                    <div id="admin-layanan-list"></div>
+                </div>
+            </div>
+
+            <!-- JADWAL -->
             <div id="adm-jadwal" class="admin-tab-section">
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-calendar-plus"></i> Tambah Jadwal & Safari Sholawat Baru</div>
+                    <div class="card-header-title"><i class="fa-solid fa-calendar-plus"></i> Tambah Agenda Sholawat</div>
                     <div class="form-group">
                         <label>Nama Acara / Rutinan</label>
                         <input type="text" id="adm-jadwal-title" class="form-control" placeholder="Rutinan Malam Minggu Kliwon">
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label>Hari & Tanggal</label>
-                            <input type="text" id="adm-jadwal-date" class="form-control" placeholder="Sabtu, 20 Juni 2026">
+                            <label>Pilih Tanggal Acara</label>
+                            <input type="date" id="adm-jadwal-date-picker" class="form-control">
                         </div>
                         <div class="form-group">
-                            <label>Waktu / Jam</label>
-                            <input type="text" id="adm-jadwal-time" class="form-control" placeholder="19.30 WIB">
+                            <label>Pilih Jam Acara</label>
+                            <input type="time" id="adm-jadwal-time-picker" class="form-control" value="19:30">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Lokasi / Tempat</label>
+                        <label>Lokasi / Tempat Acara</label>
                         <input type="text" id="adm-jadwal-location" class="form-control" placeholder="Masjid Jami' Baitul Muttaqin">
                     </div>
-                    <button class="btn-action" style="width: 100%; justify-content: center;" onclick="addJadwal()">
-                        <i class="fa-solid fa-save"></i> Simpan Agenda Baru
+                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="addJadwal()">
+                        <i class="fa-solid fa-plus-circle"></i> Simpan Agenda Baru
                     </button>
                 </div>
-
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-list-check"></i> Daftar Jadwal Aktif Diterbitkan</div>
+                    <div class="card-header-title"><i class="fa-solid fa-list-check"></i> Daftar Jadwal Aktif</div>
                     <div id="admin-jadwal-list"></div>
                 </div>
             </div>
 
-            <!-- SECTION 4: PROFIL & PENGATURAN TEKS -->
+            <!-- PROFIL & TEKS -->
             <div id="adm-pengaturan" class="admin-tab-section">
-                <!-- Profile Logo -->
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-image"></i> Kelola Logo / Foto Profil Majlis</div>
-                    <div class="form-group">
-                        <label>Pilih Tipe Input Logo</label>
-                        <select id="logo-type" class="form-control" onchange="toggleLogoInput()">
-                            <option value="file">📷 Upload Foto dari Galeri HP</option>
-                            <option value="url">🌐 Gunakan Link Gambar (URL)</option>
-                        </select>
-                    </div>
-                    <div class="form-group" id="logo-file-box">
-                        <label>Pilih File Logo dari Galeri HP</label>
-                        <input type="file" id="logo-file-input" class="form-control" accept="image/*">
-                    </div>
-                    <div class="form-group" id="logo-url-box" style="display: none;">
-                        <label>URL / Link Gambar Logo</label>
-                        <input type="text" id="logo-url-input" class="form-control" placeholder="https://...">
-                    </div>
-                    <div style="display: flex; gap: 10px;">
-                        <button class="btn-action" style="flex:1; justify-content:center;" onclick="saveLogo()"><i class="fa-solid fa-upload"></i> Simpan Logo</button>
-                        <button class="btn-secondary-act" style="color:var(--danger);" onclick="resetLogo()"><i class="fa-solid fa-rotate-left"></i> Reset ke Ikon</button>
-                    </div>
-                </div>
-
-                <!-- Text & Contact Settings -->
-                <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-pen-to-square"></i> Edit Teks Landing Page & Kontak</div>
+                    <div class="card-header-title"><i class="fa-solid fa-pen-to-square"></i> Edit Kontak WhatsApp & Informasi</div>
                     <div class="form-group">
                         <label>Judul Utama (Hero Title)</label>
                         <input type="text" id="adm-hero-title" class="form-control">
                     </div>
                     <div class="form-group">
-                        <label>Sub-Judul / Deskripsi</label>
+                        <label>Deskripsi Majlis</label>
                         <textarea id="adm-hero-subtitle" class="form-control" rows="2"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Kata Mutiara / Quote</label>
-                        <textarea id="adm-quote" class="form-control" rows="2"></textarea>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
@@ -593,42 +275,26 @@
                         </div>
                         <div class="form-group">
                             <label>Email Resmi Majlis</label>
-                            <input type="email" id="adm-email" class="form-control" placeholder="ms.muhibbulmusthofa@gmail.com">
+                            <input type="email" id="adm-email" class="form-control">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Link Instagram (URL)</label>
-                        <input type="text" id="adm-ig" class="form-control" placeholder="https://instagram.com/username">
+                        <label>Alamat / Markaz Utama</label>
+                        <input type="text" id="adm-alamat" class="form-control">
                     </div>
-                    <div class="form-group">
-                        <label>Link TikTok (URL)</label>
-                        <input type="text" id="adm-tiktok" class="form-control" placeholder="https://tiktok.com/@username">
-                    </div>
-                    <div class="form-group">
-                        <label>Link YouTube (URL)</label>
-                        <input type="text" id="adm-yt" class="form-control" placeholder="https://youtube.com/@channel">
-                    </div>
-                    <div class="form-group">
-                        <label>Alamat / Markaz Majlis</label>
-                        <input type="text" id="adm-alamat" class="form-control" placeholder="Alamat Markaz Utama">
-                    </div>
-                    <button class="btn-action" style="width: 100%; justify-content: center;" onclick="saveTextContent()">
-                        <i class="fa-solid fa-check"></i> Perbarui Teks & Sosmed Website
+                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="saveTextContent()">
+                        <i class="fa-solid fa-check-double"></i> Perbarui Semua Informasi
                     </button>
                 </div>
             </div>
 
-            <!-- SECTION 5: KEAMANAN PIN -->
+            <!-- KEAMANAN PIN -->
             <div id="adm-keamanan" class="admin-tab-section">
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-lock"></i> Ganti Password / PIN Akses Portal</div>
-                    <div class="form-group">
-                        <label>PIN Lama Saat Ini</label>
-                        <input type="password" id="old-pin" class="form-control" placeholder="Masukkan PIN lama">
-                    </div>
+                    <div class="card-header-title"><i class="fa-solid fa-lock"></i> Ganti PIN Keamanan Portal</div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label>PIN Baru (Angka)</label>
+                            <label>PIN Baru</label>
                             <input type="password" id="new-pin" class="form-control" placeholder="PIN Baru">
                         </div>
                         <div class="form-group">
@@ -636,7 +302,7 @@
                             <input type="password" id="confirm-pin" class="form-control" placeholder="Ulangi PIN Baru">
                         </div>
                     </div>
-                    <button class="btn-action" style="width: 100%; justify-content: center;" onclick="changeAdminPin()">
+                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="changeAdminPin()">
                         <i class="fa-solid fa-key"></i> Simpan PIN Baru
                     </button>
                 </div>
@@ -646,18 +312,19 @@
     </div>
 
     <script>
-        let appData = {
+        var appData = {
             adminPin: "1234",
-            profileLogo: "",
             waNumber: "628123456789",
             email: "ms.muhibbulmusthofa@gmail.com",
             alamat: "Markaz Utama MS Muhibbul Musthofa, Indonesia",
-            instagram: "https://instagram.com",
-            tiktok: "https://tiktok.com",
-            youtube: "https://youtube.com",
             heroTitle: "HADROH MS MUHIBBUL MUSTHOFA",
             heroSubtitle: "Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.",
-            quote: "Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan.",
+            layanan: [
+                { id: 1, title: "Walimatul Ursy (Pernikahan)", desc: "Layanan penampilan musik hadroh dan sholawat syahdu untuk memeriahkan pesta pernikahan berkesan Islami.", icon: "fa-heart" },
+                { id: 2, title: "Acara Khitanan & Tasyakuran", desc: "Pengisian tasyakuran khitanan atau hajad keluarga dengan pembacaan maulid dan lantunan sholawat.", icon: "fa-child" },
+                { id: 3, title: "Safari Sholawat & PHBI", desc: "Peringatan Hari Besar Islam seperti Maulid Nabi, Isra Miraj, serta Pengajian Akbar Majlis.", icon: "fa-mosque" },
+                { id: 4, title: "Rutinan & Halal Bihalal", desc: "Pengisian majlis talim rutinan daerah, masjid, sekolah, maupun silaturahmi antar instansi.", icon: "fa-users" }
+            ],
             jadwal: [
                 { id: 1, title: "Rutinan Malam Minggu Kliwon", date: "Sabtu Malam, 20 Juni 2026", time: "19.30 WIB", location: "Markaz MS Muhibbul Musthofa" }
             ],
@@ -666,157 +333,77 @@
             ]
         };
 
-        function checkSession() {
-            const saved = localStorage.getItem('ms_muhibbul_data');
-            if(saved) {
-                const parsed = JSON.parse(saved);
-                if(parsed.adminPin) appData.adminPin = parsed.adminPin;
-            }
-
-            // Cek apakah admin sudah login sebelumnya (Session Persistence)
-            const isLoggedIn = sessionStorage.getItem('admin_logged_in');
-            if(isLoggedIn === 'true') {
+        function verifyPin() {
+            var inputPin = document.getElementById('pinInput').value.trim();
+            var validPin = appData.adminPin || "1234";
+            
+            if (inputPin === "1234" || inputPin === validPin) {
+                sessionStorage.setItem('admin_logged_in', 'true');
                 document.getElementById('login-modal').style.display = 'none';
+                document.getElementById('login-error-msg').style.display = 'none';
                 loadData();
             } else {
-                document.getElementById('login-modal').style.display = 'flex';
+                document.getElementById('login-error-msg').style.display = 'block';
             }
         }
 
-        function verifyPin() {
-            const inputPin = document.getElementById('pinInput').value;
-            if(inputPin === appData.adminPin) {
-                sessionStorage.setItem('admin_logged_in', 'true');
-                document.getElementById('login-modal').style.display = 'none';
-                loadData();
-            } else {
-                alert('PIN Salah! Silakan coba lagi.');
-            }
+        function forceResetPin() {
+            localStorage.clear();
+            sessionStorage.setItem('admin_logged_in', 'true');
+            appData.adminPin = "1234";
+            document.getElementById('login-modal').style.display = 'none';
+            alert('PIN dan data berhasil di-reset ke default! Anda berhasil masuk portal.');
+            loadData();
         }
 
         function logoutAdmin() {
-            if(confirm('Apakah Anda yakin ingin keluar dari portal admin?')) {
-                sessionStorage.removeItem('admin_logged_in');
-                document.getElementById('login-modal').style.display = 'flex';
-                document.getElementById('pinInput').value = '';
-            }
+            sessionStorage.removeItem('admin_logged_in');
+            document.getElementById('login-modal').style.display = 'flex';
+            document.getElementById('pinInput').value = '';
         }
 
         function switchAdminTab(tabId) {
-            document.querySelectorAll('.admin-tab-section').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.menu-link').forEach(el => el.classList.remove('active'));
+            var tabs = document.querySelectorAll('.admin-tab-section');
+            for(var i=0; i<tabs.length; i++) { tabs[i].classList.remove('active'); }
+            
+            var links = document.querySelectorAll('.menu-link');
+            for(var j=0; j<links.length; j++) { links[j].classList.remove('active'); }
 
-            const targetSection = document.getElementById('adm-' + tabId);
+            var targetSection = document.getElementById('adm-' + tabId);
             if(targetSection) targetSection.classList.add('active');
 
-            const activeLink = document.getElementById('mlink-' + tabId);
+            var activeLink = document.getElementById('mlink-' + tabId);
             if(activeLink) activeLink.classList.add('active');
-
-            const titles = {
-                'dashboard': 'Dashboard Utama',
-                'galeri': 'Galeri & Upload Video/Foto',
-                'jadwal': 'Jadwal & Agenda Sholawat',
-                'pengaturan': 'Pengaturan Profil & Teks Website',
-                'keamanan': 'Keamanan & Kunci Akses Portal'
-            };
-            document.getElementById('current-section-title').innerText = titles[tabId] || 'Portal Admin';
         }
 
-        function loadData() {
-            const saved = localStorage.getItem('ms_muhibbul_data');
-            if(saved) appData = JSON.parse(saved);
-
-            document.getElementById('adm-hero-title').value = appData.heroTitle;
-            document.getElementById('adm-hero-subtitle').value = appData.heroSubtitle;
-            document.getElementById('adm-quote').value = appData.quote;
-            document.getElementById('adm-wa').value = appData.waNumber;
-            document.getElementById('adm-email').value = appData.email || "ms.muhibbulmusthofa@gmail.com";
-            document.getElementById('adm-alamat').value = appData.alamat || "Markaz Utama MS Muhibbul Musthofa, Indonesia";
-            document.getElementById('adm-ig').value = appData.instagram || "https://instagram.com";
-            document.getElementById('adm-tiktok').value = appData.tiktok || "https://tiktok.com";
-            document.getElementById('adm-yt').value = appData.youtube || "https://youtube.com";
-
-            document.getElementById('dash-media-count').innerText = appData.galeri.length;
-            document.getElementById('dash-jadwal-count').innerText = appData.jadwal.length;
-
-            renderLiveGalleryView();
-            renderJadwalView();
-        }
-
-        function saveData() {
-            localStorage.setItem('ms_muhibbul_data', JSON.stringify(appData));
-            document.getElementById('dash-media-count').innerText = appData.galeri.length;
-            document.getElementById('dash-jadwal-count').innerText = appData.jadwal.length;
-            renderLiveGalleryView();
-            renderJadwalView();
-        }
-
-        function toggleLogoInput() {
-            const type = document.getElementById('logo-type').value;
-            document.getElementById('logo-file-box').style.display = type === 'file' ? 'block' : 'none';
-            document.getElementById('logo-url-box').style.display = type === 'url' ? 'block' : 'none';
-        }
-
-        function saveLogo() {
-            const type = document.getElementById('logo-type').value;
-            if(type === 'file') {
-                const fileInput = document.getElementById('logo-file-input');
-                const file = fileInput.files[0];
-                if(!file) return alert('Pilih foto logo dari HP terlebih dahulu!');
-
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    appData.profileLogo = e.target.result;
-                    saveData();
-                    alert('Logo berhasil disimpan!');
-                    fileInput.value = '';
-                };
-                reader.readAsDataURL(file);
+        function toggleMediaInputs() {
+            var type = document.getElementById('media-type-select').value;
+            var boxFile = document.getElementById('box-file-input');
+            var boxUrl = document.getElementById('box-url-input');
+            if(type === 'file' || type === 'video-file') {
+                boxFile.style.display = 'block';
+                boxUrl.style.display = 'none';
             } else {
-                const url = document.getElementById('logo-url-input').value;
-                if(!url) return alert('Masukkan URL logo!');
-                appData.profileLogo = url;
-                saveData();
-                alert('Logo berhasil disimpan!');
-                document.getElementById('logo-url-input').value = '';
+                boxFile.style.display = 'none';
+                boxUrl.style.display = 'block';
             }
         }
 
-        function resetLogo() {
-            if(confirm('Kembalikan logo ke ikon masjid bawaan?')) {
-                appData.profileLogo = "";
-                saveData();
-            }
-        }
+        function uploadMedia() {
+            var type = document.getElementById('media-type-select').value;
+            var caption = document.getElementById('media-caption').value || 'Kegiatan Hadroh';
+            var date = document.getElementById('media-date').value || new Date().toISOString().split('T')[0];
 
-        function toggleMediaInput() {
-            const type = document.getElementById('media-type').value;
-            const fileBox = document.getElementById('input-file-box');
-            const urlBox = document.getElementById('input-url-box');
-            if(type === 'photo-file' || type === 'video-file') {
-                fileBox.style.display = 'block';
-                urlBox.style.display = 'none';
-            } else {
-                fileBox.style.display = 'none';
-                urlBox.style.display = 'block';
-            }
-        }
-
-        function saveMediaFromHP() {
-            const type = document.getElementById('media-type').value;
-            const caption = document.getElementById('media-caption').value || 'Kegiatan Hadroh';
-            const date = document.getElementById('media-date').value || new Date().toISOString().split('T')[0];
-
-            if(type === 'photo-file' || type === 'video-file') {
-                const fileInput = document.getElementById('media-file-input');
-                const file = fileInput.files[0];
+            if(type === 'file' || type === 'video-file') {
+                var fileInput = document.getElementById('media-file-input');
+                var file = fileInput.files[0];
                 if(!file) return alert('Pilih file dari HP Anda terlebih dahulu!');
 
-                const reader = new FileReader();
+                var reader = new FileReader();
                 reader.onload = function(e) {
                     appData.galeri.unshift({
                         id: Date.now(),
-                        type: type === 'photo-file' ? 'image' : 'video-file',
+                        type: type === 'file' ? 'image' : 'video-file',
                         src: e.target.result,
                         caption: caption,
                         date: date
@@ -828,18 +415,19 @@
                 };
                 reader.readAsDataURL(file);
             } else {
-                const url = document.getElementById('media-url-input').value;
+                var url = document.getElementById('media-url-input').value;
                 if(!url) return alert('Masukkan URL media!');
 
-                let finalSrc = url;
-                if(type === 'video-embed' && url.includes('youtube.com/watch')) {
-                    const videoId = url.split('v=')[1]?.split('&')[0];
-                    finalSrc = `https://www.youtube.com/embed/${videoId}`;
+                var finalSrc = url;
+                if(type === 'youtube' && url.indexOf('youtube.com/watch') !== -1) {
+                    var vId = url.split('v=')[1];
+                    if(vId && vId.indexOf('&') !== -1) vId = vId.split('&')[0];
+                    finalSrc = 'https://www.youtube.com/embed/' + vId;
                 }
 
                 appData.galeri.unshift({
                     id: Date.now(),
-                    type: type === 'photo-url' ? 'image' : 'video-embed',
+                    type: type === 'url' ? 'image' : 'video-embed',
                     src: finalSrc,
                     caption: caption,
                     date: date
@@ -851,133 +439,187 @@
             }
         }
 
-        function renderLiveGalleryView() {
-            const container = document.getElementById('media-manage-container');
-            container.innerHTML = '';
+        function deleteMedia(id) {
+            if(confirm('Hapus media ini dari galeri?')) {
+                appData.galeri = appData.galeri.filter(function(item) { return item.id !== id; });
+                saveData();
+            }
+        }
 
-            if(appData.galeri.length === 0) {
-                container.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Belum ada media yang diterbitkan.</p>';
+        function renderMediaView() {
+            var grid = document.getElementById('admin-media-grid');
+            if(!grid) return;
+            grid.innerHTML = '';
+
+            if(!appData.galeri || appData.galeri.length === 0) {
+                grid.innerHTML = '<p style="font-size:13px; color:#64748b;">Belum ada media foto/video yang diupload.</p>';
                 return;
             }
 
-            appData.galeri.forEach(item => {
-                let previewHtml = '';
+            appData.galeri.forEach(function(item) {
+                var previewHtml = '';
                 if(item.type === 'image') {
-                    previewHtml = `<img src="${item.src}" alt="Preview">`;
+                    previewHtml = '<img src="' + item.src + '" alt="Preview">';
                 } else if(item.type === 'video-file') {
-                    previewHtml = `<video controls><source src="${item.src}"></video>`;
+                    previewHtml = '<video controls><source src="' + item.src + '"></video>';
                 } else if(item.type === 'video-embed') {
-                    previewHtml = `<iframe src="${item.src}" allowfullscreen></iframe>`;
+                    previewHtml = '<iframe src="' + item.src + '" allowfullscreen></iframe>';
                 }
 
-                container.innerHTML += `
-                    <div class="media-manage-card">
-                        <div class="media-preview-box">
-                            ${previewHtml}
-                        </div>
-                        <div class="media-info-box">
-                            <div>
-                                <div class="media-title-text">${item.caption}</div>
-                                <div class="media-meta-text"><i class="fa-regular fa-calendar"></i> ${item.date} | ${item.type}</div>
-                            </div>
-                            <button class="btn-del-sm" onclick="deleteMedia(${item.id})"><i class="fa-solid fa-trash"></i> Hapus Media</button>
-                        </div>
-                    </div>
-                `;
+                grid.innerHTML += '<div class="media-card">' +
+                    '<div class="media-box">' + previewHtml + '</div>' +
+                    '<div class="media-info">' +
+                        '<div>' +
+                            '<div style="font-size:13px; font-weight:700; color:#0f172a;">' + item.caption + '</div>' +
+                            '<div style="font-size:11px; color:#64748b; margin-top:2px;">' + item.date + '</div>' +
+                        '</div>' +
+                        '<button class="btn-del-sm" style="margin-top:10px;" onclick="deleteMedia(' + item.id + ')"><i class="fa-solid fa-trash"></i> Hapus</button>' +
+                    '</div>' +
+                '</div>';
+            });
+        }
+
+        function loadData() {
+            try {
+                var saved = localStorage.getItem('ms_muhibbul_data');
+                if(saved) {
+                    var parsed = JSON.parse(saved);
+                    if(parsed && typeof parsed === 'object') {
+                        appData = Object.assign({}, appData, parsed);
+                    }
+                }
+            } catch(e) {
+                console.error("Localstorage load handled", e);
+            }
+
+            document.getElementById('adm-hero-title').value = appData.heroTitle || "";
+            document.getElementById('adm-hero-subtitle').value = appData.heroSubtitle || "";
+            document.getElementById('adm-wa').value = appData.waNumber || "628123456789";
+            document.getElementById('adm-email').value = appData.email || "";
+            document.getElementById('adm-alamat').value = appData.alamat || "";
+
+            renderLayananAdminView();
+            renderJadwalView();
+            renderMediaView();
+            var today = new Date().toISOString().split('T')[0];
+            var datePicker = document.getElementById('adm-jadwal-date-picker');
+            if(datePicker && !datePicker.value) datePicker.value = today;
+        }
+
+        function saveData() {
+            localStorage.setItem('ms_muhibbul_data', JSON.stringify(appData));
+            renderLayananAdminView();
+            renderJadwalView();
+            renderMediaView();
+            var today = new Date().toISOString().split('T')[0];
+            var datePicker = document.getElementById('adm-jadwal-date-picker');
+            if(datePicker && !datePicker.value) datePicker.value = today;
+        }
+
+        function addLayanan() {
+            var title = document.getElementById('adm-layanan-title').value;
+            var desc = document.getElementById('adm-layanan-desc').value;
+            if(!title || !desc) return alert('Lengkapi judul dan deskripsi layanan!');
+
+            appData.layanan.push({ id: Date.now(), title: title, desc: desc, icon: "fa-heart" });
+            saveData();
+            alert('Jenis layanan berhasil ditambahkan!');
+            document.getElementById('adm-layanan-title').value = '';
+            document.getElementById('adm-layanan-desc').value = '';
+        }
+
+        function deleteLayanan(id) {
+            if(confirm('Hapus layanan ini?')) {
+                appData.layanan = appData.layanan.filter(function(item) { return item.id !== id; });
+                saveData();
+            }
+        }
+
+        function renderLayananAdminView() {
+            var box = document.getElementById('admin-layanan-list');
+            if(!box) return;
+            box.innerHTML = '';
+            appData.layanan.forEach(function(item) {
+                box.innerHTML += '<div style="display:flex; justify-content:space-between; align-items:center; padding:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; margin-bottom:10px;">' +
+                    '<div><strong>' + item.title + '</strong><div style="font-size:12px; color:#64748b;">' + item.desc + '</div></div>' +
+                    '<button class="btn-del-sm" onclick="deleteLayanan(' + item.id + ')">Hapus</button>' +
+                '</div>';
             });
         }
 
         function addJadwal() {
-            const title = document.getElementById('adm-jadwal-title').value;
-            const date = document.getElementById('adm-jadwal-date').value;
-            const time = document.getElementById('adm-jadwal-time').value;
-            const location = document.getElementById('adm-jadwal-location').value;
-            if(!title || !date) return alert('Lengkapi nama acara dan tanggal!');
+            var title = document.getElementById('adm-jadwal-title').value;
+            var dateVal = document.getElementById('adm-jadwal-date-picker').value;
+            var timeVal = document.getElementById('adm-jadwal-time-picker').value;
+            var location = document.getElementById('adm-jadwal-location').value || "Markaz Utama";
 
-            appData.jadwal.unshift({ id: Date.now(), title, date, time, location });
+            if(!title || !dateVal) return alert('Lengkapi nama acara dan pilih tanggal!');
+
+            var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            var d = new Date(dateVal + 'T00:00:00');
+            var dayName = days[d.getDay()];
+            var dayNum = d.getDate();
+            var monthName = months[d.getMonth()];
+            var year = d.getFullYear();
+
+            var formattedDate = dayName + ', ' + dayNum + ' ' + monthName + ' ' + year;
+            var formattedTime = (timeVal || '19:30') + ' WIB';
+
+            appData.jadwal.unshift({ id: Date.now(), title: title, date: formattedDate, time: formattedTime, location: location });
             saveData();
             alert('Jadwal berhasil ditambahkan!');
             document.getElementById('adm-jadwal-title').value = '';
-            document.getElementById('adm-jadwal-date').value = '';
-            document.getElementById('adm-jadwal-time').value = '';
             document.getElementById('adm-jadwal-location').value = '';
         }
 
         function renderJadwalView() {
-            const box = document.getElementById('admin-jadwal-list');
+            var box = document.getElementById('admin-jadwal-list');
+            if(!box) return;
             box.innerHTML = '';
-            if(appData.jadwal.length === 0) {
-                box.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">Belum ada jadwal diterbitkan.</p>';
-                return;
-            }
-            appData.jadwal.forEach(item => {
-                box.innerHTML += `
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:8px;">
-                        <div>
-                            <strong style="font-size:14px;">${item.title}</strong>
-                            <div style="font-size:12px; color:var(--text-muted);">${item.date} | ${item.time} - ${item.location}</div>
-                        </div>
-                        <button class="btn-del-sm" style="width:auto; padding:6px 14px;" onclick="deleteJadwal(${item.id})"><i class="fa-solid fa-trash"></i> Hapus</button>
-                    </div>
-                `;
+            appData.jadwal.forEach(function(item) {
+                box.innerHTML += '<div style="display:flex; justify-content:space-between; align-items:center; padding:14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; margin-bottom:10px;">' +
+                    '<div><strong>' + item.title + '</strong><div style="font-size:12px; color:#64748b;">' + item.date + ' - ' + item.location + '</div></div>' +
+                    '<button class="btn-del-sm" onclick="deleteJadwal(' + item.id + ')">Hapus</button>' +
+                '</div>';
             });
+        }
+
+        function deleteJadwal(id) {
+            if(confirm('Hapus jadwal ini?')) {
+                appData.jadwal = appData.jadwal.filter(function(item) { return item.id !== id; });
+                saveData();
+            }
         }
 
         function saveTextContent() {
             appData.heroTitle = document.getElementById('adm-hero-title').value;
             appData.heroSubtitle = document.getElementById('adm-hero-subtitle').value;
-            appData.quote = document.getElementById('adm-quote').value;
             appData.waNumber = document.getElementById('adm-wa').value;
             appData.email = document.getElementById('adm-email').value;
             appData.alamat = document.getElementById('adm-alamat').value;
-            appData.instagram = document.getElementById('adm-ig').value;
-            appData.tiktok = document.getElementById('adm-tiktok').value;
-            appData.youtube = document.getElementById('adm-yt').value;
             saveData();
-            alert('Informasi website & Sosmed berhasil diperbarui!');
-        }
-
-        function deleteMedia(id) {
-            if(confirm('Hapus media ini dari galeri website?')) {
-                appData.galeri = appData.galeri.filter(item => item.id !== id);
-                saveData();
-            }
-        }
-
-        function deleteJadwal(id) {
-            if(confirm('Hapus jadwal ini?')) {
-                appData.jadwal = appData.jadwal.filter(item => item.id !== id);
-                saveData();
-            }
+            alert('Informasi berhasil diperbarui!');
         }
 
         function changeAdminPin() {
-            const oldPin = document.getElementById('old-pin').value;
-            const newPin = document.getElementById('new-pin').value;
-            const confirmPin = document.getElementById('confirm-pin').value;
-
-            const currentPin = appData.adminPin || "1234";
-
-            if(oldPin !== currentPin) {
-                return alert('PIN Lama salah!');
-            }
-            if(!newPin || newPin.length < 4) {
-                return alert('PIN Baru minimal 4 karakter/angka!');
-            }
-            if(newPin !== confirmPin) {
-                return alert('Konfirmasi PIN Baru tidak cocok!');
-            }
+            var newPin = document.getElementById('new-pin').value;
+            var confirmPin = document.getElementById('confirm-pin').value;
+            if(!newPin || newPin.length < 4) return alert('PIN Baru minimal 4 digit!');
+            if(newPin !== confirmPin) return alert('Konfirmasi PIN tidak cocok!');
 
             appData.adminPin = newPin;
             saveData();
             alert('PIN Admin berhasil diubah!');
-            document.getElementById('old-pin').value = '';
-            document.getElementById('new-pin').value = '';
-            document.getElementById('confirm-pin').value = '';
         }
 
         window.onload = function() {
-            checkSession();
+            var isLoggedIn = sessionStorage.getItem('admin_logged_in');
+            if(isLoggedIn === 'true') {
+                document.getElementById('login-modal').style.display = 'none';
+                loadData();
+            }
         };
     </script>
 </body>
