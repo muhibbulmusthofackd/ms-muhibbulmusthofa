@@ -297,6 +297,7 @@
                 <div class="hero-brand-tag">MS MUHIBBUL MUSTHOFA</div>
                 <div class="hero-title" id="display-hero-title">HADROH MS MUHIBBUL MUSTHOFA</div>
                 <p class="hero-subtitle" id="display-hero-subtitle">Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.</p>
+                <p class="hero-address-line" style="font-size: 13px; color: var(--primary-dark); font-weight: 600; margin: -10px auto 20px; display: inline-flex; align-items: center; gap: 6px;"><i class="fa-solid fa-location-dot"></i> <span id="hero-display-alamat">Markaz Utama MS Muhibbul Musthofa, Indonesia</span></p>
                 <div class="hero-actions">
                     <button class="btn-primary" onclick="switchTab('jadwal')"><i class="fa-regular fa-calendar-check"></i> Lihat Jadwal Sholawat</button>
                     <button class="btn-secondary" onclick="switchTab('kontak')"><i class="fa-brands fa-whatsapp"></i> Undang Hadroh / Majlis</button>
@@ -359,7 +360,7 @@
                         <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
                         <div class="info-text">
                             <h4>Markas / Sekretariat</h4>
-                            <p id="display-alamat">Markaz Utama MS Muhibbul Musthofa, Indonesia</p>
+                            <p id="display-alamat">Kp. Cangkudu Rt. 06/04 Desa Cangkudu Kec. Balaraja Kab. Tangerang Banten</p>
                         </div>
                     </div>
                     <div class="info-item">
@@ -454,6 +455,7 @@
                         <li><a href="#" id="ft-tiktok" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></li>
                         <li><a href="#" id="ft-yt" target="_blank"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
                         <li><a href="javascript:void(0)" id="ft-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></li>
+                        <li><a href="javascript:void(0)" onclick="switchTab('kontak')" style="align-items:flex-start;"><i class="fa-solid fa-location-dot" style="margin-top:3px;"></i> <span id="ft-display-alamat">Markaz Utama MS Muhibbul Musthofa, Indonesia</span></a></li>
                     </ul>
                 </div>
             </div>
@@ -559,6 +561,8 @@
             document.getElementById('display-wa-text').innerText = "+" + cleanWa;
             document.getElementById('display-email').innerText = emailAddr;
             document.getElementById('display-alamat').innerText = alamatTxt;
+            if(document.getElementById('hero-display-alamat')) document.getElementById('hero-display-alamat').innerText = alamatTxt;
+            if(document.getElementById('ft-display-alamat')) document.getElementById('ft-display-alamat').innerText = alamatTxt;
 
             if(document.getElementById('hero-social-ig')) document.getElementById('hero-social-ig').href = igUrl;
             if(document.getElementById('hero-social-tiktok')) document.getElementById('hero-social-tiktok').href = tiktokUrl;
