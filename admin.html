@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Pengelola Luxury - MS Muhibbul Musthofa</title>
+    <title>Portal Pengelola - MS Muhibbul Musthofa</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -363,6 +363,14 @@
             ]
         };
 
+        var msChannel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('ms_muhibbul_sync') : null;
+
+        function notifyDataUpdated() {
+            try {
+                if (msChannel) msChannel.postMessage({ type: 'ms_muhibbul_updated', ts: Date.now() });
+            } catch (e) {}
+        }
+
         function verifyPin() {
             var inputPin = document.getElementById('pinInput').value.trim();
             var validPin = appData.adminPin || "1234";
@@ -622,14 +630,10 @@
             if(datePicker && !datePicker.value) datePicker.value = today;
         }
 
-        var adminChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('ms_muhibbul_sync') : null;
-
         function saveData() {
             try {
                 localStorage.setItem('ms_muhibbul_data', JSON.stringify(appData));
-                if (adminChannel) {
-                    adminChannel.postMessage({ type: 'DATA_UPDATED', ts: Date.now() });
-                }
+                notifyDataUpdated();
             } catch (err) {
                 alert('Penyimpanan browser penuh sehingga foto profil gagal tersimpan. Hapus sebagian media di tab Galeri lalu coba lagi.');
                 return false;
