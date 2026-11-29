@@ -39,7 +39,6 @@
             color: var(--text-dark);
             line-height: 1.6;
             overflow-x: hidden;
-            padding-bottom: 80px;
         }
 
         .reveal {
@@ -71,6 +70,26 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--mint-bg);
+            border: 1px solid var(--mint-border);
+            color: var(--primary-dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
         }
 
         .logo-box {
@@ -143,48 +162,104 @@
             box-shadow: inset 0 0 0 1.5px var(--mint-border);
         }
 
-        .bottom-nav {
-            display: none;
+        /* MOBILE SIDEBAR DRAWER (SEBELAH KIRI) */
+        .mobile-sidebar-overlay {
             position: fixed;
-            bottom: 0;
+            top: 0;
             left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid var(--mint-border);
-            padding: 10px 12px;
-            z-index: 1000;
-            justify-content: space-around;
-            box-shadow: 0 -8px 20px rgba(0,0,0,0.06);
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
         }
 
-        .bottom-nav-item {
+        .mobile-sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: -290px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 2001;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.15);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
+            padding: 24px 20px;
+        }
+
+        .mobile-sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 4px;
-            background: none;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--mint-border);
+        }
+
+        .close-sidebar-btn {
+            background: var(--mint-bg);
+            border: 1px solid var(--mint-border);
+            color: var(--primary-dark);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .mobile-menu-item {
+            margin-bottom: 8px;
+        }
+
+        .mobile-menu-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 14px;
             border: none;
-            color: var(--text-muted);
-            font-size: 11px;
+            background: transparent;
+            color: var(--text-dark);
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            width: 20%;
-            text-decoration: none;
+            transition: all 0.2s ease;
+            text-align: left;
         }
 
-        .bottom-nav-item i {
-            font-size: 19px;
-            transition: transform 0.2s ease;
-        }
-
-        .bottom-nav-item.active {
+        .mobile-menu-btn i {
+            font-size: 18px;
             color: var(--primary);
-            font-weight: 800;
+            width: 24px;
         }
 
-        .bottom-nav-item.active i {
-            transform: translateY(-3px);
+        .mobile-menu-btn:hover, .mobile-menu-btn.active {
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            font-weight: 700;
         }
 
         .main-container {
@@ -662,7 +737,7 @@
                 display: none;
             }
 
-            .bottom-nav {
+            .mobile-menu-toggle {
                 display: flex;
             }
 
@@ -684,7 +759,7 @@
             }
 
             .hero-brand-tag {
-                font-size: 26px;
+                font-size: 24px;
             }
         }
     </style>
@@ -693,13 +768,20 @@
 
     <header>
         <div class="header-container">
-            <div class="logo-box">
-                <div class="logo-icon" id="site-logo-container">
-                    <i class="fa-solid fa-mosque"></i>
-                </div>
-                <div class="logo-text">
-                    <h1 id="brand-title">MS MUHIBBUL MUSTHOFA</h1>
-                    <p id="brand-subtitle">Majelis Sholawat & Hadroh</p>
+            <div class="header-left">
+                <!-- Tombol Menu Kiri untuk Tampilan HP -->
+                <button class="mobile-menu-toggle" onclick="openSidebar()" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="logo-box">
+                    <div class="logo-icon" id="site-logo-container">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 id="brand-title">MS MUHIBBUL MUSTHOFA</h1>
+                        <p id="brand-subtitle">Majlis Sholawat & Hadroh</p>
+                    </div>
                 </div>
             </div>
             
@@ -713,12 +795,64 @@
         </div>
     </header>
 
+    <!-- MOBILE SIDEBAR OVERLAY & DRAWER (SEBELAH KIRI) -->
+    <div class="mobile-sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    
+    <aside class="mobile-sidebar" id="mobile-sidebar">
+        <div>
+            <div class="sidebar-header">
+                <div class="logo-box">
+                    <div class="logo-icon" style="width:36px; height:36px; font-size:18px;">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 style="font-size:14px;">MS MUHIBBUL MUSTHOFA</h1>
+                    </div>
+                </div>
+                <button class="close-sidebar-btn" onclick="closeSidebar()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <ul class="mobile-menu-list">
+                <li class="mobile-menu-item">
+                    <button class="mobile-menu-btn active" id="mbtn-beranda" onclick="switchTab('beranda')">
+                        <i class="fa-solid fa-house"></i> <span>Beranda</span>
+                    </button>
+                </li>
+                <li class="mobile-menu-item">
+                    <button class="mobile-menu-btn" id="mbtn-layanan" onclick="switchTab('layanan')">
+                        <i class="fa-solid fa-hand-holding-heart"></i> <span>Jenis Layanan</span>
+                    </button>
+                </li>
+                <li class="mobile-menu-item">
+                    <button class="mobile-menu-btn" id="mbtn-jadwal" onclick="switchTab('jadwal')">
+                        <i class="fa-solid fa-calendar-days"></i> <span>Jadwal Sholawat</span>
+                    </button>
+                </li>
+                <li class="mobile-menu-item">
+                    <button class="mobile-menu-btn" id="mbtn-galeri" onclick="switchTab('galeri')">
+                        <i class="fa-solid fa-images"></i> <span>Galeri Hadroh</span>
+                    </button>
+                </li>
+                <li class="mobile-menu-item">
+                    <button class="mobile-menu-btn" id="mbtn-kontak" onclick="switchTab('kontak')">
+                        <i class="fa-solid fa-paper-plane"></i> <span>Form Undangan</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div style="background: var(--mint-bg); border-radius:14px; padding:14px; border:1px solid var(--mint-border); text-align:center;">
+            <p style="font-size:12px; color:var(--primary-dark); font-weight:700;">Majlis Sholawat & Hadroh</p>
+            <p style="font-size:11px; color:var(--text-muted); margin-top:2px;">Official Website</p>
+        </div>
+    </aside>
+
     <div class="main-container">
 
         <!-- TAB BERANDA -->
         <div id="tab-beranda" class="tab-content active">
             <div class="hero-card reveal">
-                <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Official Website</div>
+                <div class="hero-badge"><i class="fa-solid fa-circle-check"></i> Official Landing Page</div>
                 <div class="hero-brand-tag">MS MUHIBBUL MUSTHOFA</div>
                 <div class="hero-title" id="display-hero-title">HADROH MS MUHIBBUL MUSTHOFA</div>
                 <p class="hero-subtitle" id="display-hero-subtitle">Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.</p>
@@ -782,7 +916,7 @@
         <!-- TAB KONTAK / UNDANGAN -->
         <div id="tab-kontak" class="tab-content">
             <div class="section-header">
-                <div class="section-title"><i class="fa-solid fa-envelope-open-text"></i> Layanan Undangan & Informasi Majelis</div>
+                <div class="section-title"><i class="fa-solid fa-envelope-open-text"></i> Layanan Undangan & Informasi Majlis</div>
             </div>
             
             <div class="contact-grid">
@@ -802,7 +936,7 @@
                         <div class="info-icon"><i class="fa-brands fa-whatsapp"></i></div>
                         <div class="info-text">
                             <h4>WhatsApp Admin</h4>
-                            <p id="display-wa-text"></p>
+                            <p id="display-wa-text">+6283830079667</p>
                         </div>
                     </div>
 
@@ -838,7 +972,7 @@
                     </div>
                 </div>
 
-                <!-- Form Undangan WA (Updated dropdown & auto date/time) -->
+                <!-- Form Undangan WA -->
                 <div class="contact-info-card">
                     <h3 style="font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-bottom: 20px;">Form Online Undangan</h3>
                     <div class="form-group">
@@ -878,7 +1012,7 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>MS MUHIBBUL MUSTHOFA</h3>
-                    <p>Wadah silaturahmi dan syiar Islam melalui alunan hadroh serta sholawat majelis untuk menggapai ridho Allah SWT dan syafaat Baginda Nabi Muhammad SAW.</p>
+                    <p>Wadah silaturahmi dan syiar Islam melalui alunan hadroh serta sholawat majlis untuk menggapai ridho Allah SWT dan syafaat Baginda Nabi Muhammad SAW.</p>
                 </div>
                 <div>
                     <div class="footer-title">Navigasi Utama</div>
@@ -902,30 +1036,11 @@
             </div>
 
             <div class="footer-bottom">
-                <div><span class="copyright-badge">MS MUHIBBUL MUSTHOFA 2023</span></div>
+                <div><span class="copyright-badge">MS MUHIBBUL MUSTHOFA</span></div>
                 <p>&copy; 2023 - 2026 MS MUHIBBUL MUSTHOFA. Hak Cipta Dilindungi Undang-Undang.</p>
             </div>
         </div>
     </footer>
-
-    <!-- Bottom Nav Mobile -->
-    <div class="bottom-nav">
-        <button class="bottom-nav-item active" onclick="switchTab('beranda')" id="bnav-beranda">
-            <i class="fa-solid fa-house"></i> Beranda
-        </button>
-        <button class="bottom-nav-item" onclick="switchTab('layanan')" id="bnav-layanan">
-            <i class="fa-solid fa-hand-holding-heart"></i> Layanan
-        </button>
-        <button class="bottom-nav-item" onclick="switchTab('jadwal')" id="bnav-jadwal">
-            <i class="fa-solid fa-calendar-days"></i> Jadwal
-        </button>
-        <button class="bottom-nav-item" onclick="switchTab('galeri')" id="bnav-galeri">
-            <i class="fa-solid fa-images"></i> Galeri
-        </button>
-        <button class="bottom-nav-item" onclick="switchTab('kontak')" id="bnav-kontak">
-            <i class="fa-solid fa-paper-plane"></i> Undangan
-        </button>
-    </div>
 
     <script>
         let appData = {
@@ -960,6 +1075,16 @@
             ]
         };
 
+        function openSidebar() {
+            document.getElementById('mobile-sidebar').classList.add('active');
+            document.getElementById('sidebar-overlay').classList.add('active');
+        }
+
+        function closeSidebar() {
+            document.getElementById('mobile-sidebar').classList.remove('active');
+            document.getElementById('sidebar-overlay').classList.remove('active');
+        }
+
         function loadStorage() {
             const saved = localStorage.getItem('ms_muhibbul_data');
             if(saved) {
@@ -982,7 +1107,7 @@
         function switchTab(tabId, optLayananTitle) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.mobile-menu-btn').forEach(el => el.classList.remove('active'));
 
             const targetTab = document.getElementById('tab-' + tabId);
             if(targetTab) targetTab.classList.add('active');
@@ -992,14 +1117,15 @@
                 if(btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
             });
 
-            const bnavItem = document.getElementById('bnav-' + tabId);
-            if(bnavItem) bnavItem.classList.add('active');
+            const mbtn = document.getElementById('mbtn-' + tabId);
+            if(mbtn) mbtn.classList.add('active');
 
             if(tabId === 'kontak' && optLayananTitle) {
                 const selectEl = document.getElementById('undangan-layanan-select');
                 if(selectEl) selectEl.value = optLayananTitle;
             }
 
+            closeSidebar();
             window.scrollTo({top: 0, behavior: 'smooth'});
             triggerScrollAnimations();
         }
@@ -1017,7 +1143,9 @@
             const tiktokUrl = appData.tiktok || "https://tiktok.com";
             const ytUrl = appData.youtube || "https://youtube.com";
 
-            document.getElementById('display-wa-text').innerText = "https://wa.me/" + waNum;
+            let cleanWa = (waNum || "").replace(/[^0-9]/g, ""); 
+            if(!cleanWa) cleanWa = "6283830079667"; 
+            document.getElementById('display-wa-text').innerText = "+" + cleanWa;
             document.getElementById('display-email').innerText = emailAddr;
             document.getElementById('display-alamat').innerText = alamatTxt;
 
@@ -1033,7 +1161,7 @@
             document.getElementById('ft-ig').href = igUrl;
             document.getElementById('ft-tiktok').href = tiktokUrl;
             document.getElementById('ft-yt').href = ytUrl;
-            document.getElementById('ft-wa').href = `https://wa.me/${waNum}`;
+            document.getElementById('ft-wa').href = `https://wa.me/${cleanWa}`;
 
             // Render Profile Logo / Default Icon
             const logoContainer = document.getElementById('site-logo-container');
@@ -1061,7 +1189,7 @@
                             <h3 style="font-size:16px; font-weight:800; color:var(--text-dark); margin-bottom:8px;">${s.title}</h3>
                             <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px; line-height:1.6;">${s.desc}</p>
                         </div>
-                        <button class="btn-secondary" style="width:100%; justify-content:center; font-size:12px; padding:10px;" onclick="switchTab('kontak', '${s.title.replace(/'/g, "\'")}')">
+                        <button class="btn-secondary" style="width:100%; justify-content:center; font-size:12px; padding:10px;" onclick="switchTab('kontak', '${s.title.replace(/'/g, "\\'")}')">
                             <i class="fa-brands fa-whatsapp"></i> Pilih Layanan Ini
                         </button>
                     </div>
@@ -1154,8 +1282,11 @@
 
             const formattedWaktu = `${dayName}, ${dayNum} ${monthName} ${year} - Pukul ${timeVal || '19:30'} WIB`;
 
+            let cleanWa = (appData.waNumber || "").replace(/[^0-9]/g, "");
+            if(!cleanWa) cleanWa = "6283830079667";
+
             const text = `Assalamu'alaikum Pengurus Hadroh MS Muhibbul Musthofa,%0A%0APerkenalkan saya *${encodeURIComponent(nama)}* bermaksud mengundang Majlis/Hadroh untuk acara:%0A- *Jenis Layanan/Acara*: ${encodeURIComponent(acara)}%0A- *Waktu*: ${encodeURIComponent(formattedWaktu)}%0A- *Lokasi*: ${encodeURIComponent(lokasi)}%0A%0AMohon informasi ketersediaan jadwal. Terima kasih.`;
-            window.open(`https://wa.me/6283830079667${appData.waNumber}?text=${text}`, '_blank');
+            window.open(`https://wa.me/${cleanWa}?text=${text}`, '_blank');
         }
 
         function triggerScrollAnimations() {
