@@ -31,7 +31,8 @@
         .admin-wrapper { display: flex; min-height: 100vh; }
         .sidebar { width: 270px; background: linear-gradient(180deg, #022c22 0%, #0f172a 100%); color: white; padding: 30px 20px; display: flex; flex-direction: column; justify-content: space-between; position: fixed; height: 100vh; z-index: 100; box-shadow: 10px 0 30px rgba(0,0,0,0.1); }
         .brand-admin { display: flex; align-items: center; gap: 14px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-        .brand-icon-box { width: 44px; height: 44px; background: var(--gold-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3); }
+        .brand-icon-box { width: 44px; height: 44px; background: var(--gold-gradient); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; color: white; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3); overflow: hidden; }
+        .brand-icon-box img { width: 100%; height: 100%; object-fit: cover; }
         .brand-admin h3 { font-size: 15px; font-weight: 800; color: white; line-height: 1.2; }
         .menu-list { list-style: none; margin-top: 28px; }
         .menu-item { margin-bottom: 8px; }
@@ -88,12 +89,13 @@
         </div>
     </div>
 
-    <!-- Main Portal Wrapper -->
     <div class="admin-wrapper">
         <aside class="sidebar">
             <div>
                 <div class="brand-admin">
-                    <div class="brand-icon-box"><i class="fa-solid fa-mosque"></i></div>
+                    <div class="brand-icon-box" id="admin-brand-icon">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
                     <h3>MS MUHIBBUL MUSTHOFA<br><small style="font-size: 10px; color: #34d399; font-weight: 700;">PRO DASHBOARD</small></h3>
                 </div>
                 <ul class="menu-list">
@@ -146,7 +148,7 @@
             <div id="adm-dashboard" class="admin-tab-section active">
                 <div class="card-box" style="background: linear-gradient(135deg, #ecfdf5, #ffffff); border: 1px solid #a7f3d0;">
                     <h3 style="font-size: 20px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 8px;">Selamat Datang, Pengurus Majlis 👋</h3>
-                    <p style="font-size: 13.5px; color: var(--text-muted);">Panel Admin Lengkap! Anda dapat mengupload Foto & Video Galeri, mengelola jenis layanan, jadwal, dan kontak majlis.</p>
+                    <p style="font-size: 13.5px; color: var(--text-muted);">Panel Admin Lengkap! Anda dapat mengunggah Foto Profil Website, Foto/Video Galeri, mengelola jenis layanan, jadwal, dan sosial media majlis.</p>
                 </div>
             </div>
 
@@ -154,7 +156,6 @@
             <div id="adm-galeri" class="admin-tab-section">
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-cloud-arrow-up"></i> Upload / Tambah Media Baru (Galeri HP & Link)</div>
-                    
                     <div class="form-group">
                         <label>Tipe Input Media</label>
                         <select id="media-type-select" class="form-control" onchange="toggleMediaInputs()">
@@ -164,17 +165,14 @@
                             <option value="youtube">▶️ Link Embed Video YouTube</option>
                         </select>
                     </div>
-
                     <div class="form-group" id="box-file-input">
                         <label>Pilih File Foto / Video dari Galeri HP</label>
                         <input type="file" id="media-file-input" class="form-control" accept="image/*,video/*">
                     </div>
-
                     <div class="form-group" id="box-url-input" style="display:none;">
                         <label>URL Gambar / Link Video YouTube Embed</label>
                         <input type="text" id="media-url-input" class="form-control" placeholder="https://...">
                     </div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label>Judul / Keterangan Kegiatan</label>
@@ -185,12 +183,10 @@
                             <input type="date" id="media-date" class="form-control">
                         </div>
                     </div>
-
                     <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="uploadMedia()">
                         <i class="fa-solid fa-paper-plane"></i> Terbitkan ke Galeri Website
                     </button>
                 </div>
-
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-photo-film"></i> Kelola Foto & Video Terbit</div>
                     <div id="admin-media-grid" class="media-grid"></div>
@@ -251,10 +247,38 @@
                 </div>
             </div>
 
-            <!-- PROFIL & TEKS -->
+            <!-- PROFIL, FOTO PROFIL WEB & TEKS -->
             <div id="adm-pengaturan" class="admin-tab-section">
+                <!-- FITUR UPLOAD FOTO PROFIL WEBSITE -->
                 <div class="card-box">
-                    <div class="card-header-title"><i class="fa-solid fa-pen-to-square"></i> Edit Kontak WhatsApp & Informasi</div>
+                    <div class="card-header-title"><i class="fa-solid fa-image"></i> Kelola Foto Profil / Logo Utama Web</div>
+                    <div class="form-group">
+                        <label>Pilih Metode Pengunggahan Logo</label>
+                        <select id="logo-type-select" class="form-control" onchange="toggleLogoInputs()">
+                            <option value="file">📷 Upload Foto dari Galeri HP</option>
+                            <option value="url">🌐 Gunakan Link Gambar (URL Web)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="box-logo-file">
+                        <label>Pilih Foto Logo dari HP</label>
+                        <input type="file" id="logo-file-input" class="form-control" accept="image/*">
+                    </div>
+                    <div class="form-group" id="box-logo-url" style="display:none;">
+                        <label>Link Gambar Logo (URL)</label>
+                        <input type="text" id="logo-url-input" class="form-control" placeholder="https://...">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-action" style="flex:1; justify-content:center; padding:12px;" onclick="saveLogoProfile()">
+                            <i class="fa-solid fa-upload"></i> Simpan Foto Profil
+                        </button>
+                        <button class="btn-secondary-act" style="color:var(--danger); border-color:#fca5a5;" onclick="resetLogoProfile()">
+                            <i class="fa-solid fa-rotate-left"></i> Reset ke Ikon
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <div class="card-header-title"><i class="fa-solid fa-pen-to-square"></i> Edit Informasi & Social Media</div>
                     <div class="form-group">
                         <label>Judul Utama (Hero Title)</label>
                         <input type="text" id="adm-hero-title" class="form-control">
@@ -277,8 +301,24 @@
                         <label>Alamat / Markaz Utama</label>
                         <input type="text" id="adm-alamat" class="form-control">
                     </div>
-                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px;" onclick="saveTextContent()">
-                        <i class="fa-solid fa-check-double"></i> Perbarui Semua Informasi
+
+                    <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+                    <div class="form-group">
+                        <label><i class="fa-brands fa-instagram" style="color:#e1306c;"></i> Tautan Instagram (URL Lengkap)</label>
+                        <input type="url" id="adm-instagram" class="form-control" placeholder="https://instagram.com/nama_akun">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-brands fa-tiktok" style="color:#000;"></i> Tautan TikTok (URL Lengkap)</label>
+                        <input type="url" id="adm-tiktok" class="form-control" placeholder="https://tiktok.com/@nama_akun">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-brands fa-youtube" style="color:#ff0000;"></i> Tautan YouTube (URL Lengkap)</label>
+                        <input type="url" id="adm-youtube" class="form-control" placeholder="https://youtube.com/@nama_channel">
+                    </div>
+
+                    <button class="btn-action" style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px;" onclick="saveTextContent()">
+                        <i class="fa-solid fa-check-double"></i> Perbarui Semua Informasi & Sosmed
                     </button>
                 </div>
             </div>
@@ -309,11 +349,15 @@
     <script>
         var appData = {
             adminPin: "1234",
-            waNumber: "628123456789",
+            profileLogo: "",
+            waNumber: "6283830079667",
             email: "ms.muhibbulmusthofa@gmail.com",
             alamat: "Markaz Utama MS Muhibbul Musthofa, Indonesia",
             heroTitle: "HADROH MS MUHIBBUL MUSTHOFA",
             heroSubtitle: "Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.",
+            instagram: "https://instagram.com",
+            tiktok: "https://tiktok.com",
+            youtube: "https://youtube.com",
             layanan: [
                 { id: 1, title: "Walimatul Ursy (Pernikahan)", desc: "Layanan penampilan musik hadroh dan sholawat syahdu untuk memeriahkan pesta pernikahan berkesan Islami.", icon: "fa-heart" },
                 { id: 2, title: "Acara Khitanan & Tasyakuran", desc: "Pengisian tasyakuran khitanan atau hajad keluarga dengan pembacaan maulid dan lantunan sholawat.", icon: "fa-child" },
@@ -331,7 +375,6 @@
         function verifyPin() {
             var inputPin = document.getElementById('pinInput').value.trim();
             var validPin = appData.adminPin || "1234";
-            
             if (inputPin === "1234" || inputPin === validPin) {
                 sessionStorage.setItem('admin_logged_in', 'true');
                 document.getElementById('login-modal').style.display = 'none';
@@ -369,6 +412,45 @@
 
             var activeLink = document.getElementById('mlink-' + tabId);
             if(activeLink) activeLink.classList.add('active');
+        }
+
+        function toggleLogoInputs() {
+            var type = document.getElementById('logo-type-select').value;
+            document.getElementById('box-logo-file').style.display = type === 'file' ? 'block' : 'none';
+            document.getElementById('box-logo-url').style.display = type === 'url' ? 'block' : 'none';
+        }
+
+        function saveLogoProfile() {
+            var type = document.getElementById('logo-type-select').value;
+            if(type === 'file') {
+                var fileInput = document.getElementById('logo-file-input');
+                var file = fileInput.files[0];
+                if(!file) return alert('Pilih foto logo dari HP terlebih dahulu!');
+
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    appData.profileLogo = e.target.result;
+                    saveData();
+                    alert('Foto profil website berhasil diperbarui!');
+                    fileInput.value = '';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                var url = document.getElementById('logo-url-input').value.trim();
+                if(!url) return alert('Masukkan link URL gambar!');
+                appData.profileLogo = url;
+                saveData();
+                alert('Foto profil website berhasil diperbarui!');
+                document.getElementById('logo-url-input').value = '';
+            }
+        }
+
+        function resetLogoProfile() {
+            if(confirm('Reset logo ke ikon masjid bawaan?')) {
+                appData.profileLogo = "";
+                saveData();
+                alert('Logo berhasil di-reset.');
+            }
         }
 
         function toggleMediaInputs() {
@@ -489,9 +571,19 @@
 
             document.getElementById('adm-hero-title').value = appData.heroTitle || "";
             document.getElementById('adm-hero-subtitle').value = appData.heroSubtitle || "";
-            document.getElementById('adm-wa').value = appData.waNumber || "628123456789";
+            document.getElementById('adm-wa').value = appData.waNumber || "6283830079667";
             document.getElementById('adm-email').value = appData.email || "";
             document.getElementById('adm-alamat').value = appData.alamat || "";
+
+            document.getElementById('adm-instagram').value = appData.instagram || "";
+            document.getElementById('adm-tiktok').value = appData.tiktok || "";
+            document.getElementById('adm-youtube').value = appData.youtube || "";
+
+            // Render Logo Icon di Admin Sidebar
+            var brandIconBox = document.getElementById('admin-brand-icon');
+            if(brandIconBox) {
+                brandIconBox.innerHTML = appData.profileLogo ? `<img src="${appData.profileLogo}" alt="Logo">` : `<i class="fa-solid fa-mosque"></i>`;
+            }
 
             renderLayananAdminView();
             renderJadwalView();
@@ -503,12 +595,13 @@
 
         function saveData() {
             localStorage.setItem('ms_muhibbul_data', JSON.stringify(appData));
+            var brandIconBox = document.getElementById('admin-brand-icon');
+            if(brandIconBox) {
+                brandIconBox.innerHTML = appData.profileLogo ? `<img src="${appData.profileLogo}" alt="Logo">` : `<i class="fa-solid fa-mosque"></i>`;
+            }
             renderLayananAdminView();
             renderJadwalView();
             renderMediaView();
-            var today = new Date().toISOString().split('T')[0];
-            var datePicker = document.getElementById('adm-jadwal-date-picker');
-            if(datePicker && !datePicker.value) datePicker.value = today;
         }
 
         function addLayanan() {
@@ -594,8 +687,13 @@
             appData.waNumber = document.getElementById('adm-wa').value;
             appData.email = document.getElementById('adm-email').value;
             appData.alamat = document.getElementById('adm-alamat').value;
+            
+            appData.instagram = document.getElementById('adm-instagram').value;
+            appData.tiktok = document.getElementById('adm-tiktok').value;
+            appData.youtube = document.getElementById('adm-youtube').value;
+
             saveData();
-            alert('Informasi berhasil diperbarui!');
+            alert('Informasi profil dan sosial media berhasil diperbarui!');
         }
 
         function changeAdminPin() {
