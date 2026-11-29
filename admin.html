@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Pengelola Luxury - MS Muhibbul Musthofa</title>
+    <title>Portal Admin - MS Muhibbul Musthofa</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -71,7 +71,6 @@
 </head>
 <body>
 
-    <!-- Pin Modal Security Lock -->
     <div id="login-modal">
         <div class="login-card">
             <div class="login-icon"><i class="fa-solid fa-crown"></i></div>
@@ -144,25 +143,23 @@
                 <a href="index.html" target="_blank" class="btn-secondary-act"><i class="fa-solid fa-arrow-up-right-from-square"></i> Pratinjau Website</a>
             </div>
 
-            <!-- DASHBOARD -->
             <div id="adm-dashboard" class="admin-tab-section active">
                 <div class="card-box" style="background: linear-gradient(135deg, #ecfdf5, #ffffff); border: 1px solid #a7f3d0;">
-                    <h3 style="font-size: 20px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 8px;">Selamat Datang, Pengurus Majlis 👋</h3>
+                    <h3 style="font-size: 20px; font-weight: 800; color: var(--emerald-dark); margin-bottom: 8px;">Selamat Datang, Pengurus Majlis</h3>
                     <p style="font-size: 13.5px; color: var(--text-muted);">Panel Admin Lengkap! Anda dapat mengunggah Foto Profil Website, Foto/Video Galeri, mengelola jenis layanan, jadwal, dan sosial media majlis.</p>
                 </div>
             </div>
 
-            <!-- GALERI FOTO & VIDEO -->
             <div id="adm-galeri" class="admin-tab-section">
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-cloud-arrow-up"></i> Upload / Tambah Media Baru (Galeri HP & Link)</div>
                     <div class="form-group">
                         <label>Tipe Input Media</label>
                         <select id="media-type-select" class="form-control" onchange="toggleMediaInputs()">
-                            <option value="file">📷 Upload Foto dari HP (File Gambar)</option>
-                            <option value="video-file">🎥 Upload Video dari HP (MP4/WebM)</option>
-                            <option value="url">🌐 Link Foto (URL Gambar Web)</option>
-                            <option value="youtube">▶️ Link Embed Video YouTube</option>
+                            <option value="file">Upload Foto dari HP (File Gambar)</option>
+                            <option value="video-file">Upload Video dari HP (MP4/WebM - Maks 3MB)</option>
+                            <option value="url">Link Foto (URL Gambar Web)</option>
+                            <option value="youtube">Link Video YouTube (Semua Format Link)</option>
                         </select>
                     </div>
                     <div class="form-group" id="box-file-input">
@@ -170,7 +167,7 @@
                         <input type="file" id="media-file-input" class="form-control" accept="image/*,video/*">
                     </div>
                     <div class="form-group" id="box-url-input" style="display:none;">
-                        <label>URL Gambar / Link Video YouTube Embed</label>
+                        <label>URL Gambar / Link Video YouTube</label>
                         <input type="text" id="media-url-input" class="form-control" placeholder="https://...">
                     </div>
                     <div class="form-row">
@@ -193,7 +190,6 @@
                 </div>
             </div>
 
-            <!-- LAYANAN -->
             <div id="adm-layanan" class="admin-tab-section">
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-plus-circle"></i> Tambah Jenis Layanan Majlis</div>
@@ -215,7 +211,6 @@
                 </div>
             </div>
 
-            <!-- JADWAL -->
             <div id="adm-jadwal" class="admin-tab-section">
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-calendar-plus"></i> Tambah Agenda Sholawat</div>
@@ -247,16 +242,14 @@
                 </div>
             </div>
 
-            <!-- PROFIL, FOTO PROFIL WEB & TEKS -->
             <div id="adm-pengaturan" class="admin-tab-section">
-                <!-- FITUR UPLOAD FOTO PROFIL WEBSITE -->
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-image"></i> Kelola Foto Profil / Logo Utama Web</div>
                     <div class="form-group">
                         <label>Pilih Metode Pengunggahan Logo</label>
                         <select id="logo-type-select" class="form-control" onchange="toggleLogoInputs()">
-                            <option value="file">📷 Upload Foto dari Galeri HP</option>
-                            <option value="url">🌐 Gunakan Link Gambar (URL Web)</option>
+                            <option value="file">Upload Foto dari Galeri HP</option>
+                            <option value="url">Gunakan Link Gambar (URL Web)</option>
                         </select>
                     </div>
                     <div class="form-group" id="box-logo-file">
@@ -323,7 +316,6 @@
                 </div>
             </div>
 
-            <!-- KEAMANAN PIN -->
             <div id="adm-keamanan" class="admin-tab-section">
                 <div class="card-box">
                     <div class="card-header-title"><i class="fa-solid fa-lock"></i> Ganti PIN Keamanan Portal</div>
@@ -342,7 +334,6 @@
                     </button>
                 </div>
             </div>
-
         </main>
     </div>
 
@@ -403,13 +394,10 @@
         function switchAdminTab(tabId) {
             var tabs = document.querySelectorAll('.admin-tab-section');
             for(var i=0; i<tabs.length; i++) { tabs[i].classList.remove('active'); }
-            
             var links = document.querySelectorAll('.menu-link');
             for(var j=0; j<links.length; j++) { links[j].classList.remove('active'); }
-
             var targetSection = document.getElementById('adm-' + tabId);
             if(targetSection) targetSection.classList.add('active');
-
             var activeLink = document.getElementById('mlink-' + tabId);
             if(activeLink) activeLink.classList.add('active');
         }
@@ -426,13 +414,43 @@
                 var fileInput = document.getElementById('logo-file-input');
                 var file = fileInput.files[0];
                 if(!file) return alert('Pilih foto logo dari HP terlebih dahulu!');
-
                 var reader = new FileReader();
                 reader.onload = function(e) {
-                    appData.profileLogo = e.target.result;
-                    saveData();
-                    alert('Foto profil website berhasil diperbarui!');
-                    fileInput.value = '';
+                    var img = new Image();
+                    img.onload = function() {
+                        var canvas = document.createElement('canvas');
+                        var maxSize = 400;
+                        var width = img.width;
+                        var height = img.height;
+                        if (width > height) {
+                            if (width > maxSize) {
+                                height = Math.round((height * maxSize) / width);
+                                width = maxSize;
+                            }
+                        } else {
+                            if (height > maxSize) {
+                                width = Math.round((width * maxSize) / height);
+                                height = maxSize;
+                            }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        var ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        appData.profileLogo = canvas.toDataURL('image/jpeg', 0.85);
+                        if (saveData()) {
+                            alert('Foto profil website berhasil diperbarui!');
+                            fileInput.value = '';
+                        }
+                    };
+                    img.onerror = function() {
+                        appData.profileLogo = e.target.result;
+                        if (saveData()) {
+                            alert('Foto profil website berhasil diperbarui!');
+                            fileInput.value = '';
+                        }
+                    };
+                    img.src = e.target.result;
                 };
                 reader.readAsDataURL(file);
             } else {
@@ -466,6 +484,16 @@
             }
         }
 
+        function parseYouTubeEmbed(url) {
+            if(!url) return '';
+            var regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+            var match = url.match(regExp);
+            if (match && match[2].length === 11) {
+                return 'https://www.youtube.com/embed/' + match[2];
+            }
+            return url;
+        }
+
         function uploadMedia() {
             var type = document.getElementById('media-type-select').value;
             var caption = document.getElementById('media-caption').value || 'Kegiatan Hadroh';
@@ -474,45 +502,53 @@
             if(type === 'file' || type === 'video-file') {
                 var fileInput = document.getElementById('media-file-input');
                 var file = fileInput.files[0];
-                if(!file) return alert('Pilih file dari HP Anda terlebih dahulu!');
+                if(!file) return alert('Pilih file foto/video dari HP Anda terlebih dahulu!');
+
+                var maxMB = 3;
+                if(file.size > maxMB * 1024 * 1024) {
+                    alert('Ukuran file terlalu besar (' + (file.size / (1024*1024)).toFixed(1) + ' MB). Browser membatasi simpanan internal max ' + maxMB + ' MB.\n\nSaran: Gunakan opsi "Link Video YouTube" atau kompres ukuran video terlebih dahulu.');
+                    return;
+                }
 
                 var reader = new FileReader();
                 reader.onload = function(e) {
+                    try {
+                        appData.galeri.unshift({
+                            id: Date.now(),
+                            type: type === 'file' ? 'image' : 'video-file',
+                            src: e.target.result,
+                            caption: caption,
+                            date: date
+                        });
+                        saveData();
+                        alert('Media berhasil diterbitkan!');
+                        fileInput.value = '';
+                        document.getElementById('media-caption').value = '';
+                    } catch(err) {
+                        alert('Gagal menyimpan file ke penyimpanan browser (Penyimpanan Penuh). Silakan gunakan link YouTube atau hapus beberapa media lama.');
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                var url = document.getElementById('media-url-input').value.trim();
+                if(!url) return alert('Masukkan URL link media!');
+                var finalSrc = type === 'youtube' ? parseYouTubeEmbed(url) : url;
+
+                try {
                     appData.galeri.unshift({
                         id: Date.now(),
-                        type: type === 'file' ? 'image' : 'video-file',
-                        src: e.target.result,
+                        type: type === 'url' ? 'image' : 'video-embed',
+                        src: finalSrc,
                         caption: caption,
                         date: date
                     });
                     saveData();
-                    alert('Media berhasil diterbitkan!');
-                    fileInput.value = '';
+                    alert('Media video berhasil diterbitkan!');
+                    document.getElementById('media-url-input').value = '';
                     document.getElementById('media-caption').value = '';
-                };
-                reader.readAsDataURL(file);
-            } else {
-                var url = document.getElementById('media-url-input').value;
-                if(!url) return alert('Masukkan URL media!');
-
-                var finalSrc = url;
-                if(type === 'youtube' && url.indexOf('youtube.com/watch') !== -1) {
-                    var vId = url.split('v=')[1];
-                    if(vId && vId.indexOf('&') !== -1) vId = vId.split('&')[0];
-                    finalSrc = 'https://www.youtube.com/embed/' + vId;
+                } catch(err) {
+                    alert('Gagal menyimpan data.');
                 }
-
-                appData.galeri.unshift({
-                    id: Date.now(),
-                    type: type === 'url' ? 'image' : 'video-embed',
-                    src: finalSrc,
-                    caption: caption,
-                    date: date
-                });
-                saveData();
-                alert('Media berhasil diterbitkan!');
-                document.getElementById('media-url-input').value = '';
-                document.getElementById('media-caption').value = '';
             }
         }
 
@@ -527,12 +563,10 @@
             var grid = document.getElementById('admin-media-grid');
             if(!grid) return;
             grid.innerHTML = '';
-
             if(!appData.galeri || appData.galeri.length === 0) {
                 grid.innerHTML = '<p style="font-size:13px; color:#64748b;">Belum ada media foto/video yang diupload.</p>';
                 return;
             }
-
             appData.galeri.forEach(function(item) {
                 var previewHtml = '';
                 if(item.type === 'image') {
@@ -542,7 +576,6 @@
                 } else if(item.type === 'video-embed') {
                     previewHtml = '<iframe src="' + item.src + '" allowfullscreen></iframe>';
                 }
-
                 grid.innerHTML += '<div class="media-card">' +
                     '<div class="media-box">' + previewHtml + '</div>' +
                     '<div class="media-info">' +
@@ -565,21 +598,17 @@
                         appData = Object.assign({}, appData, parsed);
                     }
                 }
-            } catch(e) {
-                console.error("Localstorage load handled", e);
-            }
+            } catch(e) {}
 
             document.getElementById('adm-hero-title').value = appData.heroTitle || "";
             document.getElementById('adm-hero-subtitle').value = appData.heroSubtitle || "";
             document.getElementById('adm-wa').value = appData.waNumber || "6283830079667";
             document.getElementById('adm-email').value = appData.email || "";
             document.getElementById('adm-alamat').value = appData.alamat || "";
-
             document.getElementById('adm-instagram').value = appData.instagram || "";
             document.getElementById('adm-tiktok').value = appData.tiktok || "";
             document.getElementById('adm-youtube').value = appData.youtube || "";
 
-            // Render Logo Icon di Admin Sidebar
             var brandIconBox = document.getElementById('admin-brand-icon');
             if(brandIconBox) {
                 brandIconBox.innerHTML = appData.profileLogo ? `<img src="${appData.profileLogo}" alt="Logo">` : `<i class="fa-solid fa-mosque"></i>`;
@@ -594,7 +623,12 @@
         }
 
         function saveData() {
-            localStorage.setItem('ms_muhibbul_data', JSON.stringify(appData));
+            try {
+                localStorage.setItem('ms_muhibbul_data', JSON.stringify(appData));
+            } catch (err) {
+                alert('Penyimpanan browser penuh sehingga foto profil gagal tersimpan. Hapus sebagian media di tab Galeri lalu coba lagi.');
+                return false;
+            }
             var brandIconBox = document.getElementById('admin-brand-icon');
             if(brandIconBox) {
                 brandIconBox.innerHTML = appData.profileLogo ? `<img src="${appData.profileLogo}" alt="Logo">` : `<i class="fa-solid fa-mosque"></i>`;
@@ -602,13 +636,13 @@
             renderLayananAdminView();
             renderJadwalView();
             renderMediaView();
+            return true;
         }
 
         function addLayanan() {
             var title = document.getElementById('adm-layanan-title').value;
             var desc = document.getElementById('adm-layanan-desc').value;
             if(!title || !desc) return alert('Lengkapi judul dan deskripsi layanan!');
-
             appData.layanan.push({ id: Date.now(), title: title, desc: desc, icon: "fa-heart" });
             saveData();
             alert('Jenis layanan berhasil ditambahkan!');
@@ -640,19 +674,12 @@
             var dateVal = document.getElementById('adm-jadwal-date-picker').value;
             var timeVal = document.getElementById('adm-jadwal-time-picker').value;
             var location = document.getElementById('adm-jadwal-location').value || "Markaz Utama";
-
             if(!title || !dateVal) return alert('Lengkapi nama acara dan pilih tanggal!');
 
             var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
             var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-            
             var d = new Date(dateVal + 'T00:00:00');
-            var dayName = days[d.getDay()];
-            var dayNum = d.getDate();
-            var monthName = months[d.getMonth()];
-            var year = d.getFullYear();
-
-            var formattedDate = dayName + ', ' + dayNum + ' ' + monthName + ' ' + year;
+            var formattedDate = days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
             var formattedTime = (timeVal || '19:30') + ' WIB';
 
             appData.jadwal.unshift({ id: Date.now(), title: title, date: formattedDate, time: formattedTime, location: location });
@@ -687,11 +714,9 @@
             appData.waNumber = document.getElementById('adm-wa').value;
             appData.email = document.getElementById('adm-email').value;
             appData.alamat = document.getElementById('adm-alamat').value;
-            
             appData.instagram = document.getElementById('adm-instagram').value;
             appData.tiktok = document.getElementById('adm-tiktok').value;
             appData.youtube = document.getElementById('adm-youtube').value;
-
             saveData();
             alert('Informasi profil dan sosial media berhasil diperbarui!');
         }
@@ -701,7 +726,6 @@
             var confirmPin = document.getElementById('confirm-pin').value;
             if(!newPin || newPin.length < 4) return alert('PIN Baru minimal 4 digit!');
             if(newPin !== confirmPin) return alert('Konfirmasi PIN tidak cocok!');
-
             appData.adminPin = newPin;
             saveData();
             alert('PIN Admin berhasil diubah!');
