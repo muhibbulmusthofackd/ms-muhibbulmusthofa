@@ -169,7 +169,7 @@
             font-size: 11px;
             font-weight: 600;
             cursor: pointer;
-            width: 25%;
+            width: 20%;
             text-decoration: none;
         }
 
@@ -278,7 +278,7 @@
             border-radius: 50%;
             background: white;
             color: var(--primary-dark);
-            border: 1px solid var(--mint-border);
+            border: 1.5px solid var(--mint-border);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -404,6 +404,39 @@
             align-items: center;
             gap: 10px;
             margin-bottom: 8px;
+        }
+
+        /* Modern Layanan Card */
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--mint-border);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .service-icon-box {
+            width: 50px;
+            height: 50px;
+            background: var(--mint-bg);
+            color: var(--primary-dark);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+            border: 1px solid var(--mint-border);
         }
 
         .gallery-grid {
@@ -672,6 +705,7 @@
             
             <nav class="desktop-nav">
                 <button class="nav-btn active" onclick="switchTab('beranda')"><i class="fa-solid fa-house"></i> Beranda</button>
+                <button class="nav-btn" onclick="switchTab('layanan')"><i class="fa-solid fa-hand-holding-heart"></i> Jenis Layanan</button>
                 <button class="nav-btn" onclick="switchTab('jadwal')"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
                 <button class="nav-btn" onclick="switchTab('galeri')"><i class="fa-solid fa-images"></i> Galeri Hadroh</button>
                 <button class="nav-btn" onclick="switchTab('kontak')"><i class="fa-solid fa-paper-plane"></i> Undangan</button>
@@ -707,11 +741,26 @@
                 <small style="color: var(--primary-dark); font-weight: 700; display: block; margin-top: 10px;">- Pengasuh MS Muhibbul Musthofa</small>
             </div>
 
+            <!-- Ringkasan Layanan di Beranda -->
+            <div class="section-header reveal">
+                <div class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> Jenis Layanan Utama</div>
+                <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="switchTab('layanan')">Lihat Semua</button>
+            </div>
+            <div id="home-services-list" class="grid-cards reveal" style="margin-bottom: 30px;"></div>
+
             <div class="section-header reveal">
                 <div class="section-title"><i class="fa-solid fa-star"></i> Agenda Sholawat Terdekat</div>
                 <button class="btn-secondary" style="padding: 6px 14px; font-size: 12px;" onclick="switchTab('jadwal')">Lihat Semua</button>
             </div>
             <div id="home-agenda-list" class="grid-cards reveal"></div>
+        </div>
+
+        <!-- TAB JENIS LAYANAN -->
+        <div id="tab-layanan" class="tab-content">
+            <div class="section-header">
+                <div class="section-title"><i class="fa-solid fa-hand-holding-heart"></i> Jenis Layanan & Acara Hadroh</div>
+            </div>
+            <div id="services-full-list" class="grid-cards"></div>
         </div>
 
         <!-- TAB JADWAL -->
@@ -761,7 +810,7 @@
                         <div class="info-icon"><i class="fa-regular fa-envelope"></i></div>
                         <div class="info-text">
                             <h4>Email Resmi</h4>
-                            <p id="display-email">ms.muhibbulmusthofa@gmail.com</p>
+                            <p id="display-email">ms.muhibbulmusthofa8@gmail.com</p>
                         </div>
                     </div>
 
@@ -789,7 +838,7 @@
                     </div>
                 </div>
 
-                <!-- Form Undangan WA -->
+                <!-- Form Undangan WA (Updated dropdown & auto date/time) -->
                 <div class="contact-info-card">
                     <h3 style="font-size: 18px; font-weight: 800; color: var(--primary-dark); margin-bottom: 20px;">Form Online Undangan</h3>
                     <div class="form-group">
@@ -797,12 +846,18 @@
                         <input type="text" id="undangan-nama" class="form-control" placeholder="Nama Anda">
                     </div>
                     <div class="form-group">
-                        <label>Jenis Acara</label>
-                        <input type="text" id="undangan-acara" class="form-control" placeholder="Walimatul Ursy / Rutinan / Maulid">
+                        <label>Pilih Jenis Layanan / Acara</label>
+                        <select id="undangan-layanan-select" class="form-control"></select>
                     </div>
-                    <div class="form-group">
-                        <label>Tanggal & Waktu Acara</label>
-                        <input type="text" id="undangan-tgl" class="form-control" placeholder="Hari, Tanggal & Jam Acara">
+                    <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Pilih Tanggal Acara</label>
+                            <input type="date" id="undangan-date-picker" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Pilih Jam Acara</label>
+                            <input type="time" id="undangan-time-picker" class="form-control" value="19:30">
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>Lokasi / Alamat Lengkap Acara</label>
@@ -823,12 +878,13 @@
             <div class="footer-content">
                 <div class="footer-brand">
                     <h3>MS MUHIBBUL MUSTHOFA</h3>
-                    <p>Wadah silaturahmi dan syiar Islam melalui alunan hadroh serta sholawat majlis untuk menggapai ridho Allah SWT dan syafaat Baginda Nabi Muhammad SAW.</p>
+                    <p>Wadah silaturahmi dan syiar Islam melalui alunan hadroh serta sholawat majelis untuk menggapai ridho Allah SWT dan syafaat Baginda Nabi Muhammad SAW.</p>
                 </div>
                 <div>
                     <div class="footer-title">Navigasi Utama</div>
                     <ul class="footer-links">
                         <li><a href="javascript:void(0)" onclick="switchTab('beranda')">Beranda</a></li>
+                        <li><a href="javascript:void(0)" onclick="switchTab('layanan')">Jenis Layanan</a></li>
                         <li><a href="javascript:void(0)" onclick="switchTab('jadwal')">Jadwal Sholawat</a></li>
                         <li><a href="javascript:void(0)" onclick="switchTab('galeri')">Galeri Kegiatan</a></li>
                         <li><a href="javascript:void(0)" onclick="switchTab('kontak')">Undang Hadroh</a></li>
@@ -847,7 +903,7 @@
 
             <div class="footer-bottom">
                 <div><span class="copyright-badge">MS MUHIBBUL MUSTHOFA 2023</span></div>
-                <p>&copy; 2023 MS MUHIBBUL MUSTHOFA. Hak Cipta Dilindungi Undang-Undang.</p>
+                <p>&copy; 2023 - 2026 MS MUHIBBUL MUSTHOFA. Hak Cipta Dilindungi Undang-Undang.</p>
             </div>
         </div>
     </footer>
@@ -856,6 +912,9 @@
     <div class="bottom-nav">
         <button class="bottom-nav-item active" onclick="switchTab('beranda')" id="bnav-beranda">
             <i class="fa-solid fa-house"></i> Beranda
+        </button>
+        <button class="bottom-nav-item" onclick="switchTab('layanan')" id="bnav-layanan">
+            <i class="fa-solid fa-hand-holding-heart"></i> Layanan
         </button>
         <button class="bottom-nav-item" onclick="switchTab('jadwal')" id="bnav-jadwal">
             <i class="fa-solid fa-calendar-days"></i> Jadwal
@@ -872,7 +931,7 @@
         let appData = {
             profileLogo: "",
             waNumber: "6283830079667",
-            email: "ms.muhibbulmusthofa@gmail.com",
+            email: "ms.muhibbulmusthofa8@gmail.com",
             alamat: "Markaz Utama MS Muhibbul Musthofa, Indonesia",
             instagram: "https://instagram.com",
             tiktok: "https://tiktok.com",
@@ -880,6 +939,12 @@
             heroTitle: "HADROH MS MUHIBBUL MUSTHOFA",
             heroSubtitle: "Menjalin Ukhuwah Islamiyah dan Menghidupkan Sunnah Melalui Lantunan Sholawat Kepada Baginda Nabi Muhammad SAW.",
             quote: "Hiasi majlis-majlismu dengan lantunan sholawat, karena sholawatmu akan menjadi cahaya bagimu di kegelapan.",
+            layanan: [
+                { id: 1, title: "Walimatul Ursy (Pernikahan)", desc: "Penampilan musik hadroh dan sholawat syahdu untuk memeriahkan pesta pernikahan berkesan Islami.", icon: "fa-heart" },
+                { id: 2, title: "Acara Khitanan & Tasyakuran", desc: "Pengisian tasyakuran khitanan atau hajad keluarga dengan pembacaan maulid dan lantunan sholawat.", icon: "fa-child" },
+                { id: 3, title: "Safari Sholawat & PHBI", desc: "Peringatan Hari Besar Islam seperti Maulid Nabi, Isra Miraj, serta Pengajian Akbar Majlis.", icon: "fa-mosque" },
+                { id: 4, title: "Rutinan & Halal Bihalal", desc: "Pengisian majlis talim rutinan daerah, masjid, sekolah, maupun silaturahmi antar instansi.", icon: "fa-users" }
+            ],
             jadwal: [
                 { id: 1, title: "Rutinan Malam Minggu Kliwon", date: "Sabtu Malam, 20 Juni 2026", time: "19.30 WIB", location: "Markaz MS Muhibbul Musthofa" },
                 { id: 2, title: "Safari Sholawat Akbar & Maulid Nabi", date: "Jumat, 26 Juni 2026", time: "20.00 WIB", location: "Masjid Jami' Baitul Muttaqin" }
@@ -898,12 +963,23 @@
         function loadStorage() {
             const saved = localStorage.getItem('ms_muhibbul_data');
             if(saved) {
-                appData = JSON.parse(saved);
+                try {
+                    const parsed = JSON.parse(saved);
+                    appData = Object.assign({}, appData, parsed);
+                } catch(e) {}
+            }
+            if(!appData.layanan || !Array.isArray(appData.layanan) || appData.layanan.length === 0) {
+                appData.layanan = [
+                    { id: 1, title: "Walimatul Ursy (Pernikahan)", desc: "Penampilan musik hadroh dan sholawat syahdu untuk memeriahkan pesta pernikahan berkesan Islami.", icon: "fa-heart" },
+                    { id: 2, title: "Acara Khitanan & Tasyakuran", desc: "Pengisian tasyakuran khitanan atau hajad keluarga dengan pembacaan maulid dan lantunan sholawat.", icon: "fa-child" },
+                    { id: 3, title: "Safari Sholawat & PHBI", desc: "Peringatan Hari Besar Islam seperti Maulid Nabi, Isra Miraj, serta Pengajian Akbar Majlis.", icon: "fa-mosque" },
+                    { id: 4, title: "Rutinan & Halal Bihalal", desc: "Pengisian majlis talim rutinan daerah, masjid, sekolah, maupun silaturahmi antar instansi.", icon: "fa-users" }
+                ];
             }
             renderApp();
         }
 
-        function switchTab(tabId) {
+        function switchTab(tabId, optLayananTitle) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.bottom-nav-item').forEach(el => el.classList.remove('active'));
@@ -918,6 +994,11 @@
 
             const bnavItem = document.getElementById('bnav-' + tabId);
             if(bnavItem) bnavItem.classList.add('active');
+
+            if(tabId === 'kontak' && optLayananTitle) {
+                const selectEl = document.getElementById('undangan-layanan-select');
+                if(selectEl) selectEl.value = optLayananTitle;
+            }
 
             window.scrollTo({top: 0, behavior: 'smooth'});
             triggerScrollAnimations();
@@ -936,7 +1017,7 @@
             const tiktokUrl = appData.tiktok || "https://tiktok.com";
             const ytUrl = appData.youtube || "https://youtube.com";
 
-            document.getElementById('display-wa-text').innerText = "+" + waNum;
+            document.getElementById('display-wa-text').innerText = "https://wa.me/6283830079667" + waNum;
             document.getElementById('display-email').innerText = emailAddr;
             document.getElementById('display-alamat').innerText = alamatTxt;
 
@@ -962,6 +1043,35 @@
                 logoContainer.innerHTML = `<i class="fa-solid fa-mosque"></i>`;
             }
 
+            // Render Layanan
+            const homeServicesBox = document.getElementById('home-services-list');
+            const fullServicesBox = document.getElementById('services-full-list');
+            const selectLayananBox = document.getElementById('undangan-layanan-select');
+            
+            if(homeServicesBox) homeServicesBox.innerHTML = '';
+            if(fullServicesBox) fullServicesBox.innerHTML = '';
+            if(selectLayananBox) selectLayananBox.innerHTML = '';
+
+            appData.layanan.forEach((s, index) => {
+                const iconClass = s.icon || 'fa-hand-holding-heart';
+                const cardHtml = `
+                    <div class="service-card">
+                        <div>
+                            <div class="service-icon-box"><i class="fa-solid ${iconClass}"></i></div>
+                            <h3 style="font-size:16px; font-weight:800; color:var(--text-dark); margin-bottom:8px;">${s.title}</h3>
+                            <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px; line-height:1.6;">${s.desc}</p>
+                        </div>
+                        <button class="btn-secondary" style="width:100%; justify-content:center; font-size:12px; padding:10px;" onclick="switchTab('kontak', '${s.title.replace(/'/g, "\'")}')">
+                            <i class="fa-brands fa-whatsapp"></i> Pilih Layanan Ini
+                        </button>
+                    </div>
+                `;
+                if(homeServicesBox && index < 3) homeServicesBox.innerHTML += cardHtml;
+                if(fullServicesBox) fullServicesBox.innerHTML += cardHtml;
+                if(selectLayananBox) selectLayananBox.innerHTML += `<option value="${s.title}">${s.title}</option>`;
+            });
+
+            // Render Jadwal
             const homeJadwalBox = document.getElementById('home-agenda-list');
             const fullJadwalBox = document.getElementById('agenda-full-list');
             homeJadwalBox.innerHTML = '';
@@ -981,6 +1091,7 @@
                 fullJadwalBox.innerHTML += cardHtml;
             });
 
+            // Render Galeri
             const galleryBox = document.getElementById('gallery-list');
             galleryBox.innerHTML = '';
 
@@ -1018,17 +1129,33 @@
 
         function kirimPesanWA() {
             const nama = document.getElementById('undangan-nama').value;
-            const acara = document.getElementById('undangan-acara').value;
-            const tgl = document.getElementById('undangan-tgl').value;
+            const acara = document.getElementById('undangan-layanan-select').value;
+            const dateVal = document.getElementById('undangan-date-picker').value;
+            const timeVal = document.getElementById('undangan-time-picker').value;
             const lokasi = document.getElementById('undangan-lokasi').value;
 
-            if(!nama || !acara) {
-                alert('Silakan lengkapi nama dan jenis acara terlebih dahulu.');
+            if(!nama) {
+                alert('Silakan isi nama penanggung jawab terlebih dahulu.');
+                return;
+            }
+            if(!dateVal) {
+                alert('Silakan pilih tanggal acara terlebih dahulu.');
                 return;
             }
 
-            const text = `Assalamu'alaikum Pengurus Hadroh MS Muhibbul Musthofa,%0A%0APerkenalkan saya *${nama}* bermaksud mengundang Majlis/Hadroh untuk acara:%0A- *Acara*: ${acara}%0A- *Waktu*: ${tgl}%0A- *Lokasi*: ${lokasi}%0A%0AMohon informasi ketersediaan jadwal. Terima kasih.`;
-            window.open(`https://wa.me/${appData.waNumber}?text=${text}`, '_blank');
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            const d = new Date(dateVal + 'T00:00:00');
+            const dayName = days[d.getDay()];
+            const dayNum = d.getDate();
+            const monthName = months[d.getMonth()];
+            const year = d.getFullYear();
+
+            const formattedWaktu = `${dayName}, ${dayNum} ${monthName} ${year} - Pukul ${timeVal || '19:30'} WIB`;
+
+            const text = `Assalamu'alaikum Pengurus Hadroh MS Muhibbul Musthofa,%0A%0APerkenalkan saya *${encodeURIComponent(nama)}* bermaksud mengundang Majlis/Hadroh untuk acara:%0A- *Jenis Layanan/Acara*: ${encodeURIComponent(acara)}%0A- *Waktu*: ${encodeURIComponent(formattedWaktu)}%0A- *Lokasi*: ${encodeURIComponent(lokasi)}%0A%0AMohon informasi ketersediaan jadwal. Terima kasih.`;
+            window.open(`https://wa.me/6283830079667${appData.waNumber}?text=${text}`, '_blank');
         }
 
         function triggerScrollAnimations() {
@@ -1048,6 +1175,10 @@
         window.onload = function() {
             loadStorage();
             triggerScrollAnimations();
+
+            const today = new Date().toISOString().split('T')[0];
+            const datePicker = document.getElementById('undangan-date-picker');
+            if(datePicker) datePicker.value = today;
         };
     </script>
 </body>
