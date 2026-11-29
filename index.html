@@ -585,6 +585,9 @@
             if(sidebarLogoContainer) sidebarLogoContainer.innerHTML = logoHtml;
             if(heroAvatar) {
                 if(appData.profileLogo) {
+                    heroAvatar.onerror = function() {
+                        heroAvatar.style.display = 'none';
+                    };
                     heroAvatar.src = appData.profileLogo;
                     heroAvatar.style.display = 'block';
                 } else {
@@ -696,11 +699,29 @@
             });
         }
 
+        if (typeof BroadcastChannel !== 'undefined') {
+            const syncChannel = new BroadcastChannel('ms_muhibbul_sync');
+            syncChannel.onmessage = function(ev) {
+                if (ev && ev.data && ev.data.type === 'ms_muhibbul_updated') {
+                    loadStorage();
+                }
+            };
+        }
+
         window.addEventListener('storage', function(e) {
             if(e.key === 'ms_muhibbul_data') {
                 loadStorage();
             }
         });
+
+        window.addEventListener('pageshow', function() {
+            loadStorage();
+        });
+
+        window.addEventListener('focus', function() {
+            loadStorage();
+        });
+
         window.addEventListener('scroll', triggerScrollAnimations);
         window.onload = function() {
             loadStorage();
